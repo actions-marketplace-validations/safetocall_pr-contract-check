@@ -1,0 +1,45 @@
+{
+  "responses": [
+    {
+      "status": 403,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      },
+      "body": {
+        "error": "free samples cover the demo addresses only, and this address is not one of them; see demo_urls, or check any address with one of any_address",
+        "this_address_paid": "GET /v1/contract/8453/0x1234567890123456789012345678901234567890",
+        "example": "GET /v1/sample/8453/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "demo_urls": [
+          "/v1/sample/1/0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6",
+          "/v1/sample/1/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "/v1/sample/8453/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "/v1/sample/42161/0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "/v1/sample/10/0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "/v1/sample/137/0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "/v1/sample/56/0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "/v1/sample/8453/0x2626664c2603336E57B271c5C0b26F421741e481",
+          "/v1/sample/1/0x348BB716bc4378560cD269F4A039aba957E24d1B"
+        ],
+        "supported_chain_ids": [
+          1,
+          10,
+          56,
+          137,
+          4663,
+          8453,
+          42161
+        ],
+        "any_address": {
+          "paid": "GET /v1/contract/{chain_id}/{address} (x402)",
+          "free_tier": "GET /v1/free-tier (signed header, daily limit)",
+          "free_mcp": "https://safetocall.xyz/mcp (tool check_contract_before_send, rate-limited)"
+        },
+        "openapi": "/openapi.json",
+        "docs": "/docs"
+      },
+      "recorded_at": "2026-12-14T06:09:06Z",
+      "route": "/v1/sample/8453/0x1234567890123456789012345678901234567890"
+    }
+  ]
+}

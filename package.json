@@ -1,0 +1,17 @@
+{
+  "name": "safetocall-pr-contract-check",
+  "version": "0.1.0",
+  "description": "GitHub Action: check the EVM contract addresses a pull request adds with SafeToCall, one PR comment, fail on stop.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Shahar Avraham",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "example": "node src/cli.mjs --diff examples/example-repo.pr.diff --repo examples/example-repo --mode offline --answers examples/example-answers",
+    "example-diff": "node test/tools/gitrepo.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

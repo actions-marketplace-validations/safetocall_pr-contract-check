@@ -1,0 +1,1967 @@
+{
+  "schema": "safetocall-pr-contract-check/v0.1",
+  "failed": true,
+  "fail_reasons": [
+    "1 stop verdict(s)"
+  ],
+  "counts": {
+    "stop": 1,
+    "caution": 1,
+    "no_flags_found": 1,
+    "not_finished": 0,
+    "error": 0,
+    "over_cap": 0
+  },
+  "cap": 10,
+  "mode": "sample",
+  "results": [
+    {
+      "address": "0x2626664c2603336E57B271c5C0b26F421741e481",
+      "chain": 8453,
+      "chain_from": "parent key \"base\"",
+      "file": "config/addresses.json",
+      "line": 3,
+      "also_at": [],
+      "status": "no_flags_found",
+      "so_far": "no_flags_found",
+      "reason": "no warning signal found in the checks that ran (code age, queued changes, authority, verified source, hidden paths, token checks) - this does not rule out risk; see not_checked",
+      "checked_at_block": 70190783,
+      "not_checked": [
+        "business logic / economic bugs in the code (this is not an audit)",
+        "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+        "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+        "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+        "front-end / phishing / approval risks of the transaction you are about to send",
+        "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+        "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+        "token checks (not an ERC-20, or not detected as one)",
+        "hidden paths: calls routed through internal functions can be missed",
+        "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)"
+      ],
+      "signed": true,
+      "answer": {
+        "verdict": "no_flags_found",
+        "reason": "no warning signal found in the checks that ran (code age, queued changes, authority, verified source, hidden paths, token checks) - this does not rule out risk; see not_checked",
+        "checked_at_block": 70190783,
+        "evidence": [
+          {
+            "label": "address",
+            "what": "address",
+            "url": "https://basescan.org/address/0x2626664c2603336E57B271c5C0b26F421741e481"
+          }
+        ],
+        "schema": "safetocall/v0.2",
+        "method_version": "2026.12.12.2",
+        "query": {
+          "chain_id": 8453,
+          "chain": "base",
+          "address": "0x2626664c2603336E57B271c5C0b26F421741e481",
+          "window_days": 7
+        },
+        "generated_at": "2026-12-14T05:48:44Z",
+        "account": {
+          "block": 70190783,
+          "nonce": 1,
+          "balance_wei": 0,
+          "type": "contract",
+          "code_size_bytes": 24497,
+          "code_hash": "0x38bd640f47df62b2fd5a6755a63f4976ad847dc9b946ae0d145d21d16bb124e4"
+        },
+        "proxy": {
+          "is_proxy": false,
+          "pattern": null,
+          "implementation": null,
+          "admin_slot_value": null,
+          "beacon": null,
+          "raw_slots": {},
+          "note": "no known proxy pattern detected (EIP-1967/1822/zos/beacon/1167/Safe/2535/InfiniteProxy checked)"
+        },
+        "control": {
+          "owner": null,
+          "owner_reason": "owner() not implemented or returned zero",
+          "proxy_admin": null,
+          "authority_leaves": [],
+          "queue_controllers": [],
+          "queue_discovery": {
+            "coverage": [
+              "pointer getters roleRegistry(), authority(), ADDRESSES_PROVIDER(), POOL() read"
+            ],
+            "errors": [],
+            "safes": [],
+            "ms": 983,
+            "status": "ok"
+          }
+        },
+        "quantum_exposure": {
+          "version": 1,
+          "controller_type": "none_found",
+          "path_classes": [],
+          "paths": [],
+          "fastest_time_to_react_seconds": null,
+          "one_exposed_key_no_delay": false,
+          "exposed_keys_reach_quorum_no_delay": false,
+          "paths_with_unknown_signers_or_delay": 0,
+          "chains_read_for_keys": [
+            8453
+          ],
+          "notes": [
+            "no owner, admin or multisig controller was found by the authority walk",
+            "role-based powers (access-control roles, proposer roles of a timelock) are not enumerated",
+            "multisig modules and guards are not read: a module can act without owner signatures, a guard can add a delay",
+            "signer contracts nested inside a multisig are not followed"
+          ]
+        },
+        "code_history": {
+          "creation": {
+            "block": 1371947,
+            "time": "2023-07-16T18:47:21Z",
+            "timestamp": 1689533241,
+            "tx": null,
+            "source": "chain history (first block with code)",
+            "note": "creation tx not identified; earlier reason: contract creation record not available for this chain"
+          },
+          "last_code_change": {
+            "kind": "creation",
+            "block": 1371947,
+            "time": "2023-07-16T18:47:21Z",
+            "timestamp": 1689533241,
+            "tx": null
+          },
+          "code_age_days": 1246.46,
+          "code_newer_than_window": false,
+          "code_changed_last_24h": false,
+          "upgraded_last_7d": false
+        },
+        "source_verification": {
+          "address": {
+            "verified": true,
+            "name": "SwapRouter02",
+            "source": "block explorer"
+          }
+        },
+        "hidden_paths": {
+          "method": "analysis of the deployed code (no source needed); best effort, some paths can be missed",
+          "signals": [
+            {
+              "level": "info",
+              "id": "delegatecall_present",
+              "text": "code contains DELEGATECALL (target not proven to be changeable)"
+            },
+            {
+              "level": "info",
+              "id": "call_constant_target",
+              "targets": [
+                "0x03a520b32c04bf3beef7beb72e919cf822ed34f1",
+                "0x4200000000000000000000000000000000000006"
+              ],
+              "text": "address code calls hard-coded outside contract(s) 0x03a520b32c04bf3beef7beb72e919cf822ed34f1, 0x4200000000000000000000000000000000000006"
+            }
+          ],
+          "address": {
+            "code": "address",
+            "opcodes": {
+              "DELEGATECALL": 1,
+              "NUMBER": 1,
+              "TIMESTAMP": 1
+            },
+            "calls_to_storage_held_address": {},
+            "call_targets": {
+              "CALL": [
+                "0x03a520b32c04bf3beef7beb72e919cf822ed34f1",
+                "0x4200000000000000000000000000000000000006",
+                "computed-constant"
+              ],
+              "STATICCALL": [
+                "0x4200000000000000000000000000000000000006",
+                "computed-constant"
+              ]
+            },
+            "call_target_analysis_complete": true,
+            "transfer_path": {
+              "targets": {},
+              "env_reads": [],
+              "complete": true,
+              "no_transfer_functions": false
+            }
+          }
+        },
+        "token": null,
+        "chain_part_build_ms": 1735,
+        "pending_changes": {
+          "source": "SafeToCall pre-live timelock radar (local) + SafeToCall Upgrade Radar (daily, server)",
+          "radar_generated_utc": "2026-12-09 06:00",
+          "server_radar_generated_utc": "2026-12-13 06:40 UTC",
+          "radar_covers_chain": true,
+          "coverage_note": "radar scans OZ/Compound/DSPause/governor timelocks that control assets in its watch scope on chains 1,42161,8453,10,137,56 (last 30 days of queue events); an empty list means 'none seen by the radar', not 'none exist'",
+          "operations": [],
+          "other_queued_calls_to_this_address": [],
+          "other_queued_calls_note": "queued calls that only move value through this contract (e.g. a timelock calling transfer/approve on a token) - they do not change this contract and do not affect the verdict",
+          "recently_executed_matched": []
+        },
+        "monitoring": {
+          "monitored": false,
+          "source": "SafeToCall watch list (local)"
+        },
+        "sources": [
+          "SafeToCall pre-live radar",
+          "SafeToCall watch list",
+          "block explorer (verified source)",
+          "chain history (first block with code)",
+          "public chain data"
+        ],
+        "flags": {
+          "is_contract": true,
+          "unverified_source": false,
+          "upgraded_last_7d": false,
+          "admin_is_eoa": null,
+          "change_pending_48h": false,
+          "change_pending_any": false,
+          "watched_read_changed_last_7d": null
+        },
+        "verdict_signals": [],
+        "unknowns": [
+          {
+            "field": "flags.admin_is_eoa",
+            "reason": "no owner()/proxy admin/Safe found; authority may be role-based"
+          }
+        ],
+        "not_checked": [
+          "business logic / economic bugs in the code (this is not an audit)",
+          "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+          "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+          "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+          "front-end / phishing / approval risks of the transaction you are about to send",
+          "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+          "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+          "token checks (not an ERC-20, or not detected as one)",
+          "hidden paths: calls routed through internal functions can be missed",
+          "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)"
+        ],
+        "disclaimer": "Automated facts from public chain data and SafeToCall's own watch data. Not an audit, not financial advice. SafeToCall never says 'safe': 'no_flags_found' means no warning signal was found in the checks that ran; see not_checked for what was not looked at.",
+        "cache": {
+          "hit": true,
+          "age_seconds": 1207.7,
+          "chain_data_as_of": "2026-12-14T05:48:44Z",
+          "freshness_guard": "code hash, implementation and admin re-checked at block 70190783: unchanged"
+        },
+        "latency_ms": 66.8,
+        "next_actions": [
+          {
+            "action": "retry_later",
+            "params": {
+              "after_seconds": 60
+            },
+            "why": "some facts could not be read in this check (see unknowns); a later check may read them"
+          }
+        ],
+        "pretx_check_v1": {
+          "profile": "pretx-check-v1",
+          "available": true,
+          "request": {
+            "schema": "pretx-check-request/v1",
+            "validator": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+            "subject": {
+              "chainId": 8453,
+              "address": "0x2626664c2603336e57b271c5c0b26f421741e481",
+              "role": "other"
+            },
+            "nonce": "0x28efa1b694361c0e442e651cdc78a87607dfe25ccd809fde21de9fc45a05af7e",
+            "requestedAt": 1797228532
+          },
+          "response": {
+            "schema": "pretx-check-response/v1",
+            "requestHash": "0xf3f508c602e0fe45288f53b3cafcb9c6d0ef1d37438c12e8a63243bb9d590c90",
+            "validator": {
+              "address": "0x78585402ad09c20c006df142ab7d7054b5b4b31f"
+            },
+            "subject": {
+              "chainId": 8453,
+              "address": "0x2626664c2603336e57b271c5c0b26f421741e481"
+            },
+            "checkedAt": {
+              "blockNumber": 70190783,
+              "blockHash": "0xe32459b9e56f7ac62829fad52633cafda3aad42525a080555ee0b36d3be10a5d",
+              "timestamp": 1797228532
+            },
+            "issuedAt": 1797228532,
+            "expiresAt": 1797229132,
+            "verdict": "no_flags_found",
+            "reasons": [],
+            "checksRun": [
+              "account_type",
+              "code_change_window",
+              "pending_admin_change",
+              "control_structure",
+              "source_verification",
+              "x-safetocall:hidden_code_paths"
+            ],
+            "notChecked": [
+              {
+                "code": "business_logic",
+                "text": "business logic / economic bugs in the code (this is not an audit)"
+              },
+              {
+                "code": "x-safetocall:roles_not_enumerated",
+                "text": "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces"
+              },
+              {
+                "code": "offchain_keys",
+                "text": "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)"
+              },
+              {
+                "code": "x-safetocall:dependencies",
+                "text": "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively"
+              },
+              {
+                "code": "x-safetocall:transaction_context",
+                "text": "front-end / phishing / approval risks of the transaction you are about to send"
+              },
+              {
+                "code": "x-safetocall:timelock_execute_inferred",
+                "text": "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)"
+              },
+              {
+                "code": "x-safetocall:queued_changes_scope",
+                "text": "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)"
+              },
+              {
+                "code": "x-safetocall:token_checks_not_applicable",
+                "text": "token checks (not an ERC-20, or not detected as one)"
+              },
+              {
+                "code": "x-safetocall:hidden_paths_scope",
+                "text": "hidden paths: calls routed through internal functions can be missed"
+              },
+              {
+                "code": "check_incomplete",
+                "text": "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)"
+              },
+              {
+                "code": "after_expiry",
+                "text": "changes after the checked block are not covered"
+              }
+            ],
+            "methodVersion": "2026.12.12.2",
+            "nextActions": [
+              {
+                "action": "retry_later",
+                "params": {
+                  "after_seconds": 60
+                },
+                "why": "some facts could not be read in this check (see unknowns); a later check may read them"
+              }
+            ],
+            "proof": {
+              "scheme": "eip712",
+              "signer": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+              "signature": "0xa5049c6660f28b3555d9c42133c745fcdec9fac64e43dd590a3221f1b77952c96ea7b2a75a8bfd9cd6a9147689aa26a268b648bc151c444815ba392def84764f1c"
+            }
+          },
+          "responseHash": "0x033cf2e70141b1fa7a595b3d1aa81481d56e76fe69036445c6be7c1f0cf11af5",
+          "verify": "EIP-712 PreTxCheck, domain {name: PreTransactionCheck, version: 1}; bodyHash = keccak256(JCS(response without proof)); POST the whole answer to /v1/verify or run verify_answer.py"
+        },
+        "signature": {
+          "scheme": "EIP-191 personal_sign",
+          "signer": "0x78585402AD09c20c006dF142ab7d7054B5B4B31f",
+          "message": "{\"address\":\"0x2626664c2603336E57B271c5C0b26F421741e481\",\"block\":70190783,\"block_hash\":\"0xe32459b9e56f7ac62829fad52633cafda3aad42525a080555ee0b36d3be10a5d\",\"chain_id\":8453,\"response_sha256\":\"0x0de5b15c95a6789898288ab0ee2cd45bafba04e9c31a61201005c5f41c5d3230\",\"schema\":\"safetocall/v0.2\",\"service\":\"SafeToCall\",\"signed_at\":\"2026-12-14T06:08:52Z\",\"verdict\":\"no_flags_found\"}",
+          "signature": "0x5544566ff0f5782ee101ed7107d9a40d129f5666ec2d8687f6301ff55a9aee8c7fd7de0208bb2dbe9a8376a8ac9cad7cb6014f7bd3a71809a924c7bc1808bc291c",
+          "verify": "POST https://safetocall.xyz/v1/verify with the whole answer JSON as the request body",
+          "pq": {
+            "scheme": "ML-DSA-65 (FIPS 204, pure mode)",
+            "scheme_id": "ml_dsa_65",
+            "context": "SafeToCall-answer-v1",
+            "signed": "the UTF-8 bytes of signature.message (it carries response_sha256)",
+            "public_key_sha256": "2ddb1532a14e35646bf503c42ec376342a92d68ee15aa2e06134c60e8c9acaf6",
+            "public_key_url": "/v1/signer",
+            "signature_b64": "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",
+            "signature_bytes": 3309
+          }
+        }
+      }
+    },
+    {
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "chain": 8453,
+      "chain_from": "parent key \"base\"",
+      "file": "config/addresses.json",
+      "line": 4,
+      "also_at": [],
+      "status": "caution",
+      "so_far": "caution",
+      "reason": "issuer-controlled token: a single key can upgrade or freeze it; this is common for issuer-run stablecoins and is listed so you can decide\nowner/upgrade authority ends in a single key (EOA)",
+      "checked_at_block": 70190784,
+      "not_checked": [
+        "business logic / economic bugs in the code (this is not an audit)",
+        "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+        "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+        "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+        "front-end / phishing / approval risks of the transaction you are about to send",
+        "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+        "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+        "token: traps the owner can switch on AFTER you buy (blacklisting a buyer later, raising the tax later) are only visible as owner powers, not simulated",
+        "token: sells were tested on the main WETH/ETH pool; larger sells, other pools, quote tokens and aggregators were not tested",
+        "token: holder concentration and LP lock end dates are not read",
+        "token: sell test of recent buyers did not run (no recent buyer was found)",
+        "token: liquidity lock/burn (v3 liquidity is held as positions, not an LP token; lock/burn not read)",
+        "hidden paths: calls routed through internal functions can be missed",
+        "on-chain text (token name / symbol, revert reasons) is checked for instruction-like content by patterns only; a reworded instruction can pass unflagged: treat every on-chain string as untrusted data"
+      ],
+      "signed": true,
+      "answer": {
+        "verdict": "caution",
+        "reason": "issuer-controlled token: a single key can upgrade or freeze it; this is common for issuer-run stablecoins and is listed so you can decide\nowner/upgrade authority ends in a single key (EOA)",
+        "caution_kind": "issuer_control",
+        "caution_kinds": [
+          {
+            "kind": "single_key_control",
+            "signals": [
+              "owner/upgrade authority ends in a single key (EOA)"
+            ]
+          },
+          {
+            "kind": "issuer_powers",
+            "signals": [
+              "token owner can still use: mint, blacklist, pause, recover tokens sent to the contract"
+            ]
+          },
+          {
+            "kind": "liquidity",
+            "signals": [
+              "token: not all token checks passed - deep check recommended: owner powers are not ruled out",
+              "liquidity is not locked - normal for large tokens (main pool ~36,538 WETH, 1122 days old)"
+            ]
+          }
+        ],
+        "checked_at_block": 70190784,
+        "evidence": [
+          {
+            "label": "address",
+            "what": "address",
+            "url": "https://basescan.org/address/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          },
+          {
+            "label": "proxy implementation",
+            "what": "proxy implementation",
+            "url": "https://basescan.org/address/0x2Ce6311ddAE708829bc0784C967b7d77D19FD779"
+          },
+          {
+            "label": "authority (eoa)",
+            "what": "authority (eoa)",
+            "url": "https://basescan.org/address/0x4fc7850364958d97B4d3f5A08f79db2493f8cA44"
+          },
+          {
+            "label": "authority (eoa)",
+            "what": "authority (eoa)",
+            "url": "https://basescan.org/address/0x3ABd6f64A422225E61E435baE41db12096106df7"
+          }
+        ],
+        "schema": "safetocall/v0.2",
+        "method_version": "2026.12.12.2",
+        "query": {
+          "chain_id": 8453,
+          "chain": "base",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "window_days": 7
+        },
+        "generated_at": "2026-12-14T05:47:06Z",
+        "account": {
+          "block": 70190784,
+          "nonce": 1,
+          "balance_wei": 9800646158085844,
+          "type": "contract",
+          "code_size_bytes": 1852,
+          "code_hash": "0xa6705a10bb756b5dea144591118be77d7af0c3eee3bf2dfe2583dcb0364fefab"
+        },
+        "proxy": {
+          "is_proxy": true,
+          "pattern": "oz-legacy-zos",
+          "implementation": "0x2Ce6311ddAE708829bc0784C967b7d77D19FD779",
+          "admin_slot_value": "0x4fc7850364958d97B4d3f5A08f79db2493f8cA44",
+          "beacon": null,
+          "raw_slots": {
+            "zos_impl": "0x0000000000000000000000002ce6311ddae708829bc0784c967b7d77d19fd779",
+            "zos_admin": "0x0000000000000000000000004fc7850364958d97b4d3f5a08f79db2493f8ca44"
+          },
+          "implementation_code_size_bytes": 23464,
+          "implementation_code_hash": "0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873"
+        },
+        "control": {
+          "owner": {
+            "address": "0x3ABd6f64A422225E61E435baE41db12096106df7",
+            "kind": "eoa"
+          },
+          "proxy_admin": {
+            "address": "0x4fc7850364958d97B4d3f5A08f79db2493f8cA44",
+            "kind": "eoa"
+          },
+          "authority_leaves": [
+            {
+              "address": "0x4fc7850364958d97B4d3f5A08f79db2493f8cA44",
+              "kind": "eoa",
+              "via": []
+            },
+            {
+              "address": "0x3ABd6f64A422225E61E435baE41db12096106df7",
+              "kind": "eoa",
+              "via": []
+            }
+          ],
+          "queue_controllers": [],
+          "queue_discovery": {
+            "coverage": [
+              "pointer getters roleRegistry(), authority(), ADDRESSES_PROVIDER(), POOL() read"
+            ],
+            "errors": [],
+            "safes": [],
+            "ms": 989,
+            "status": "ok"
+          }
+        },
+        "quantum_exposure": {
+          "version": 1,
+          "controller_type": "single_key",
+          "path_classes": [
+            "single_key"
+          ],
+          "paths": [
+            {
+              "role": "proxy_admin",
+              "via": [],
+              "controller_kind": "eoa",
+              "controller_address": "0x4fc7850364958d97B4d3f5A08f79db2493f8cA44",
+              "signatures_required": 1,
+              "signers_total": 1,
+              "signers": [
+                {
+                  "address": "0x4fc7850364958d97B4d3f5A08f79db2493f8cA44",
+                  "type": "eoa",
+                  "sent_transactions": 0,
+                  "public_key_exposed": "not_seen"
+                }
+              ],
+              "delay_seconds": 0,
+              "time_to_react_seconds": 0,
+              "chain_id": 8453,
+              "exposed_signers": 0,
+              "key_signers": 1,
+              "path_class": "single_key"
+            },
+            {
+              "role": "owner",
+              "via": [],
+              "controller_kind": "eoa",
+              "controller_address": "0x3ABd6f64A422225E61E435baE41db12096106df7",
+              "signatures_required": 1,
+              "signers_total": 1,
+              "signers": [
+                {
+                  "address": "0x3ABd6f64A422225E61E435baE41db12096106df7",
+                  "type": "eoa",
+                  "sent_transactions": 1,
+                  "public_key_exposed": "exposed",
+                  "exposed_by": "sent transactions on this chain"
+                }
+              ],
+              "delay_seconds": 0,
+              "time_to_react_seconds": 0,
+              "chain_id": 8453,
+              "exposed_signers": 1,
+              "key_signers": 1,
+              "path_class": "single_key"
+            }
+          ],
+          "fastest_time_to_react_seconds": 0,
+          "one_exposed_key_no_delay": true,
+          "exposed_keys_reach_quorum_no_delay": true,
+          "paths_with_unknown_signers_or_delay": 0,
+          "chains_read_for_keys": [
+            1,
+            10,
+            56,
+            137,
+            4663,
+            8453,
+            42161
+          ],
+          "notes": [
+            "not_seen = no sent transaction from this address on the chains read; signatures that are not transactions (multisig signatures sent by another account, permits, signed messages) are not read",
+            "role-based powers (access-control roles, proposer roles of a timelock) are not enumerated",
+            "multisig modules and guards are not read: a module can act without owner signatures, a guard can add a delay",
+            "signer contracts nested inside a multisig are not followed"
+          ]
+        },
+        "code_history": {
+          "last_upgrade_event": null,
+          "event_coverage": {
+            "full_history": false,
+            "source": "public chain data (event history)",
+            "from_block": 67160249,
+            "to_block": 70184249,
+            "window_days_approx": 7
+          },
+          "last_upgrade_event_reason": "no matching event in the last ~7.0 days (older history was not read)",
+          "creation": {
+            "block": 2797221,
+            "time": "2023-08-18T18:36:29Z",
+            "timestamp": 1692383789,
+            "tx": null,
+            "source": "chain history (first block with code)",
+            "note": "creation tx not identified; earlier reason: contract creation record not available for this chain"
+          },
+          "last_code_change": null,
+          "code_age_days": null,
+          "code_newer_than_window": false,
+          "code_changed_last_24h": false,
+          "upgraded_last_7d": false,
+          "basis": "no upgrade event in the scanned ~7.0 days"
+        },
+        "source_verification": {
+          "address": {
+            "verified": true,
+            "name": "FiatTokenProxy",
+            "source": "block explorer"
+          },
+          "implementation": {
+            "verified": true,
+            "name": "FiatTokenV2_2",
+            "source": "block explorer"
+          }
+        },
+        "hidden_paths": {
+          "method": "analysis of the deployed code (no source needed); best effort, some paths can be missed",
+          "signals": [],
+          "address": {
+            "code": "address",
+            "opcodes": {
+              "DELEGATECALL": 1
+            },
+            "calls_to_storage_held_address": {
+              "DELEGATECALL": 4
+            },
+            "call_targets": {
+              "DELEGATECALL": [
+                "changeable"
+              ]
+            },
+            "call_target_analysis_complete": true
+          },
+          "implementation": {
+            "code": "implementation",
+            "opcodes": {
+              "DELEGATECALL": 2,
+              "TIMESTAMP": 3
+            },
+            "calls_to_storage_held_address": {},
+            "call_targets": {
+              "DELEGATECALL": [
+                "0x2d943e25e1859ed786afe4afb2b42e14efac691e"
+              ]
+            },
+            "call_target_analysis_complete": true,
+            "transfer_path": {
+              "targets": {},
+              "env_reads": [],
+              "complete": true,
+              "no_transfer_functions": false
+            }
+          },
+          "admin_functions": {
+            "pause": [
+              "unpause()",
+              "pause()"
+            ],
+            "mint": [
+              "mint(address,uint256)"
+            ],
+            "blacklist": [
+              "blacklist(address)",
+              "isBlacklisted(address)"
+            ]
+          }
+        },
+        "token": {
+          "is_erc20": true,
+          "symbol": "USDC",
+          "name": "USD Coin",
+          "decimals": 6,
+          "total_supply_raw": "4089762214756625",
+          "owner": "0x3ABd6f64A422225E61E435baE41db12096106df7",
+          "owner_function": "owner()",
+          "ownership_renounced": false,
+          "owner_powers": {
+            "found": {
+              "blacklist": [
+                "blacklist(address)",
+                "isBlacklisted(address)",
+                "unBlacklist(address)",
+                "updateBlacklister(address)"
+              ],
+              "drain": [
+                "rescueERC20(address,address,uint256)",
+                "updateRescuer(address)"
+              ],
+              "mint": [
+                "configureMinter(address,uint256)",
+                "mint(address,uint256)",
+                "removeMinter(address)",
+                "updateMasterMinter(address)"
+              ],
+              "pause": [
+                "pause()",
+                "unpause()",
+                "updatePauser(address)"
+              ]
+            },
+            "method": "functions in the deployed code + verified source",
+            "note": "a function existing does not prove the owner still controls it; see gating"
+          },
+          "token_age_hours": 29123.2,
+          "pools_found": [
+            {
+              "kind": "v3",
+              "dex": "uniswap-v3",
+              "address": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+              "pool_id": null,
+              "fee": 3000,
+              "hooks": null,
+              "quote": "0x4200000000000000000000000000000000000006",
+              "quote_reserve_wei": 3.6537756169089055e+22
+            },
+            {
+              "kind": "v3",
+              "dex": "uniswap-v3",
+              "address": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+              "pool_id": null,
+              "fee": 500,
+              "hooks": null,
+              "quote": "0x4200000000000000000000000000000000000006",
+              "quote_reserve_wei": 2.4336586230738473e+21
+            },
+            {
+              "kind": "v2",
+              "dex": "uniswap-v2",
+              "address": "0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C",
+              "pool_id": null,
+              "fee": null,
+              "hooks": null,
+              "quote": "0x4200000000000000000000000000000000000006",
+              "quote_reserve_wei": 355944345111450160000
+            },
+            {
+              "kind": "v3",
+              "dex": "uniswap-v3",
+              "address": "0xb4CB800910B228ED3d0834cF79D697127BBB00e5",
+              "pool_id": null,
+              "fee": 100,
+              "hooks": null,
+              "quote": "0x4200000000000000000000000000000000000006",
+              "quote_reserve_wei": 129896930318394030000
+            },
+            {
+              "kind": "v3",
+              "dex": "uniswap-v3",
+              "address": "0x0b1C2DCbBfA744ebD3fC17fF1A96A1E1Eb4B2d69",
+              "pool_id": null,
+              "fee": 10000,
+              "hooks": null,
+              "quote": "0x4200000000000000000000000000000000000006",
+              "quote_reserve_wei": 108953453899415080000
+            }
+          ],
+          "main_pool": {
+            "kind": "v3",
+            "dex": "uniswap-v3",
+            "address": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+            "pool_id": null,
+            "fee": 3000,
+            "hooks": null,
+            "quote": "0x4200000000000000000000000000000000000006",
+            "quote_reserve_wei": 3.6537756169089055e+22,
+            "age_hours": 26927.8
+          },
+          "lp": {
+            "determined": false,
+            "reason": "v3 liquidity is held as positions, not an LP token; lock/burn not read"
+          },
+          "lp_owner": {
+            "determined": false,
+            "reason": "v3 liquidity is held as NFT positions; owner not read"
+          },
+          "simulation": {
+            "ran": true,
+            "engine": "read-only simulation (nothing broadcast)",
+            "pool": {
+              "kind": "v3",
+              "dex": "uniswap-v3",
+              "address": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+              "pool_id": null,
+              "fee": 3000,
+              "hooks": null,
+              "quote": "0x4200000000000000000000000000000000000006"
+            },
+            "amount_in_wei": 5000000000000000,
+            "sim_ms": 976,
+            "buy_ok": true,
+            "tokens_received_raw": "7336628",
+            "buy_tax_pct": 0,
+            "sell_next_block": {
+              "ok": true,
+              "sell_tax_pct": 0,
+              "round_trip_loss_pct": 0.6
+            },
+            "transfer_to_fresh_wallet": {
+              "ok": true,
+              "transfer_tax_pct": 0
+            },
+            "sell_after_1h": {
+              "ok": true,
+              "sell_tax_pct": 0,
+              "round_trip_loss_pct": 0.6
+            },
+            "sell_after_7d": {
+              "ok": true,
+              "sell_tax_pct": 0,
+              "round_trip_loss_pct": 0.6
+            },
+            "sell_other_coinbase_gasprice": {
+              "ok": true,
+              "sell_tax_pct": 0,
+              "round_trip_loss_pct": 0.6
+            }
+          },
+          "probe_notes": [
+            "sell test of recent buyers did not run (no recent buyer was found)"
+          ],
+          "wallet_sell_probe": {
+            "ran": true,
+            "router": "0x2626664c2603336E57B271c5C0b26F421741e481",
+            "wallet": "a new plain wallet",
+            "amount_in_wei": 5000000000000000,
+            "buy_ok": true,
+            "tokens_received_raw": "7336628",
+            "sell_after_1h": {
+              "amount_raw": "2934651",
+              "token_leg": {
+                "ran": true,
+                "ok": true,
+                "pool_received_raw": "2934651",
+                "pool_received_pct": 100
+              },
+              "wallet_transfer_ok": true,
+              "router_leg": {
+                "ran": true,
+                "ok": true,
+                "weth_out_wei": "1988017687674085",
+                "weth_back_pct_of_cost": 99.4
+              },
+              "cannot_sell": false
+            },
+            "sell_after_7d": {
+              "amount_raw": "2934651",
+              "token_leg": {
+                "ran": true,
+                "ok": true,
+                "pool_received_raw": "2934651",
+                "pool_received_pct": 100
+              },
+              "wallet_transfer_ok": true,
+              "router_leg": {
+                "ran": true,
+                "ok": true,
+                "weth_out_wei": "1988017687674085",
+                "weth_back_pct_of_cost": 99.4
+              },
+              "cannot_sell": false
+            }
+          },
+          "holder_sell_probe": {
+            "ran": false,
+            "reason": "no recent buyer was found",
+            "buyer_search": {
+              "windows": [
+                {
+                  "window": "recent",
+                  "from": 70183749,
+                  "to": 70184249,
+                  "logs": 0
+                },
+                {
+                  "window": "after pool creation",
+                  "from": 6748901,
+                  "to": 6749900,
+                  "logs": 0
+                }
+              ]
+            }
+          },
+          "supply_check": {
+            "ran": true,
+            "total_supply_raw": "4089762214756625",
+            "candidates_checked": 7,
+            "pool_balance_raw": "19399164548880",
+            "candidates_unread": 0,
+            "holders_over_supply": []
+          },
+          "checks_passed": false,
+          "checks_not_passed": [
+            "owner powers are not ruled out",
+            "liquidity lock/burn not proven (>= 90 % burned or in a known locker)"
+          ],
+          "large_pool_test": {
+            "quote_reserve_eth": 36537.76,
+            "pool_age_days": 1122,
+            "min_quote_reserve_eth": 50,
+            "min_pool_age_days": 30,
+            "large_and_established": true
+          },
+          "liquidity_unlocked_large_pool": false
+        },
+        "chain_part_build_ms": 8837,
+        "pending_changes": {
+          "source": "SafeToCall pre-live timelock radar (local) + SafeToCall Upgrade Radar (daily, server)",
+          "radar_generated_utc": "2026-12-09 06:00",
+          "server_radar_generated_utc": "2026-12-13 06:40 UTC",
+          "radar_covers_chain": true,
+          "coverage_note": "radar scans OZ/Compound/DSPause/governor timelocks that control assets in its watch scope on chains 1,42161,8453,10,137,56 (last 30 days of queue events); an empty list means 'none seen by the radar', not 'none exist'",
+          "operations": [],
+          "other_queued_calls_to_this_address": [],
+          "other_queued_calls_note": "queued calls that only move value through this contract (e.g. a timelock calling transfer/approve on a token) - they do not change this contract and do not affect the verdict",
+          "recently_executed_matched": [
+            {
+              "changes_this_contract": null,
+              "timelock": "0xe05dd5b785f578337b2b8f695fbc521669c69403",
+              "timelock_kind": "oz",
+              "operation_id": "0xe8a32260f89a45d008d807bbf03fe4ca7c5c79c00518ea4927aecec8a6849c4e",
+              "status_at_radar_run": "executed",
+              "eta": null,
+              "eta_timestamp": null,
+              "eta_in_hours": null,
+              "eta_passed": null,
+              "change_class": null,
+              "call": "0xa9059cbb",
+              "call_args": null,
+              "target": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "new_code_or_address_args": null,
+              "scheduled_tx": "0xe7db693b3309874a7bb734d1b5a72e1a686d59d679dc43456d0563ace6b2feef",
+              "scheduled_time": "2026-11-11T12:28:17Z"
+            },
+            {
+              "changes_this_contract": null,
+              "timelock": "0x6bd6e45e3dd0d6fd2bef9ecf000a4e94c99f664e",
+              "timelock_kind": "oz",
+              "operation_id": "0x5574a2af92a372d2c3fdb4ae0c50c4064e76c209b62af839437abdae65311ff1",
+              "status_at_radar_run": "executed",
+              "eta": null,
+              "eta_timestamp": null,
+              "eta_in_hours": null,
+              "eta_passed": null,
+              "change_class": null,
+              "call": "0x095ea7b3",
+              "call_args": null,
+              "target": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "new_code_or_address_args": null,
+              "scheduled_tx": "0x9fdc54f38d08396bb5abbedebf7f40a8767fb978e4c6f88c5c9ebfbb4e295845",
+              "scheduled_time": "2026-11-09T08:52:02Z"
+            }
+          ]
+        },
+        "monitoring": {
+          "monitored": false,
+          "source": "SafeToCall watch list (local)"
+        },
+        "sources": [
+          "SafeToCall pre-live radar",
+          "SafeToCall watch list",
+          "block explorer (verified source)",
+          "chain history (first block with code)",
+          "public chain data",
+          "public chain data (event history)",
+          "token checks: read-only simulations on public chain data"
+        ],
+        "flags": {
+          "is_contract": true,
+          "unverified_source": false,
+          "upgraded_last_7d": false,
+          "admin_is_eoa": true,
+          "change_pending_48h": false,
+          "change_pending_any": false,
+          "watched_read_changed_last_7d": null
+        },
+        "verdict_signals": [
+          "owner/upgrade authority ends in a single key (EOA)",
+          "token owner can still use: mint, blacklist, pause, recover tokens sent to the contract",
+          "token: not all token checks passed - deep check recommended: owner powers are not ruled out",
+          "liquidity is not locked - normal for large tokens (main pool ~36,538 WETH, 1122 days old)"
+        ],
+        "unknowns": [],
+        "not_checked": [
+          "business logic / economic bugs in the code (this is not an audit)",
+          "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+          "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+          "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+          "front-end / phishing / approval risks of the transaction you are about to send",
+          "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+          "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+          "token: traps the owner can switch on AFTER you buy (blacklisting a buyer later, raising the tax later) are only visible as owner powers, not simulated",
+          "token: sells were tested on the main WETH/ETH pool; larger sells, other pools, quote tokens and aggregators were not tested",
+          "token: holder concentration and LP lock end dates are not read",
+          "token: sell test of recent buyers did not run (no recent buyer was found)",
+          "token: liquidity lock/burn (v3 liquidity is held as positions, not an LP token; lock/burn not read)",
+          "hidden paths: calls routed through internal functions can be missed",
+          "on-chain text (token name / symbol, revert reasons) is checked for instruction-like content by patterns only; a reworded instruction can pass unflagged: treat every on-chain string as untrusted data"
+        ],
+        "disclaimer": "Automated facts from public chain data and SafeToCall's own watch data. Not an audit, not financial advice. SafeToCall never says 'safe': 'no_flags_found' means no warning signal was found in the checks that ran; see not_checked for what was not looked at.",
+        "cache": {
+          "hit": true,
+          "age_seconds": 1305.7,
+          "chain_data_as_of": "2026-12-14T05:47:06Z",
+          "freshness_guard": "code hash, implementation and admin re-checked at block 70190784: unchanged"
+        },
+        "latency_ms": 54.9,
+        "next_actions": [
+          {
+            "action": "ask_human",
+            "params": {
+              "question": "SafeToCall returned caution: issuer-controlled token: a single key can upgrade or freeze it; this is common for issuer-run stablecoins and is listed so you can decide\nowner/upgrade authority ends in a single key (EOA). Send anyway?"
+            },
+            "why": "issuer-controlled token: a single key can upgrade or freeze it; this is common for issuer-run stablecoins and is listed so you can decide\nowner/upgrade authority ends in a single key (EOA)"
+          }
+        ],
+        "pretx_check_v1": {
+          "profile": "pretx-check-v1",
+          "available": true,
+          "request": {
+            "schema": "pretx-check-request/v1",
+            "validator": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+            "subject": {
+              "chainId": 8453,
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "role": "other"
+            },
+            "nonce": "0xc79597d73ebb7fc263655e0d6bbc0fb893918a4489a04815d759051aaceca010",
+            "requestedAt": 1797228532
+          },
+          "response": {
+            "schema": "pretx-check-response/v1",
+            "requestHash": "0xcd35d0f17683a495229e29411f759459cc27a26e0b6e415a21d8fa3db923a405",
+            "validator": {
+              "address": "0x78585402ad09c20c006df142ab7d7054b5b4b31f"
+            },
+            "subject": {
+              "chainId": 8453,
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+            },
+            "checkedAt": {
+              "blockNumber": 70190784,
+              "blockHash": "0x074ccd6444d8fa525abea882a43dc9756b7259b0be630f193eddb5275575aa9b",
+              "timestamp": 1797228532
+            },
+            "issuedAt": 1797228532,
+            "expiresAt": 1797229132,
+            "verdict": "caution",
+            "reasons": [
+              {
+                "code": "control_single_key",
+                "severity": "caution",
+                "text": "owner/upgrade authority ends in a single key (EOA)",
+                "evidence": [
+                  {
+                    "kind": "address",
+                    "chainId": 8453,
+                    "ref": "0x4fc7850364958d97b4d3f5a08f79db2493f8ca44"
+                  },
+                  {
+                    "kind": "address",
+                    "chainId": 8453,
+                    "ref": "0x3abd6f64a422225e61e435bae41db12096106df7"
+                  }
+                ]
+              },
+              {
+                "code": "token_owner_powers",
+                "severity": "caution",
+                "text": "token owner can still use: mint, blacklist, pause, recover tokens sent to the contract",
+                "evidence": []
+              },
+              {
+                "code": "x-safetocall:token_checks_not_passed",
+                "severity": "caution",
+                "text": "token: not all token checks passed - deep check recommended: owner powers are not ruled out",
+                "evidence": []
+              },
+              {
+                "code": "token_liquidity_unlocked",
+                "severity": "caution",
+                "text": "liquidity is not locked - normal for large tokens (main pool ~36,538 WETH, 1122 days old)",
+                "evidence": []
+              }
+            ],
+            "checksRun": [
+              "account_type",
+              "code_change_window",
+              "pending_admin_change",
+              "control_structure",
+              "source_verification",
+              "x-safetocall:hidden_code_paths",
+              "x-safetocall:token_owner_powers",
+              "x-safetocall:token_buy_sell_test",
+              "x-safetocall:token_supply_accounting"
+            ],
+            "notChecked": [
+              {
+                "code": "business_logic",
+                "text": "business logic / economic bugs in the code (this is not an audit)"
+              },
+              {
+                "code": "x-safetocall:roles_not_enumerated",
+                "text": "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces"
+              },
+              {
+                "code": "offchain_keys",
+                "text": "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)"
+              },
+              {
+                "code": "x-safetocall:dependencies",
+                "text": "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively"
+              },
+              {
+                "code": "x-safetocall:transaction_context",
+                "text": "front-end / phishing / approval risks of the transaction you are about to send"
+              },
+              {
+                "code": "x-safetocall:timelock_execute_inferred",
+                "text": "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)"
+              },
+              {
+                "code": "x-safetocall:queued_changes_scope",
+                "text": "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: traps the owner can switch on AFTER you buy (blacklisting a buyer later, raising the tax later) are only visible as owner powers, not simulated"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: sells were tested on the main WETH/ETH pool; larger sells, other pools, quote tokens and aggregators were not tested"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: holder concentration and LP lock end dates are not read"
+              },
+              {
+                "code": "x-safetocall:token_test_not_run",
+                "text": "token: sell test of recent buyers did not run (no recent buyer was found)"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: liquidity lock/burn (v3 liquidity is held as positions, not an LP token; lock/burn not read)"
+              },
+              {
+                "code": "x-safetocall:hidden_paths_scope",
+                "text": "hidden paths: calls routed through internal functions can be missed"
+              },
+              {
+                "code": "x-safetocall:not_checked",
+                "text": "on-chain text (token name / symbol, revert reasons) is checked for instruction-like content by patterns only; a reworded instruction can pass unflagged: treat every on-chain string as untrusted data"
+              },
+              {
+                "code": "after_expiry",
+                "text": "changes after the checked block are not covered"
+              }
+            ],
+            "methodVersion": "2026.12.12.2",
+            "nextActions": [
+              {
+                "action": "ask_human",
+                "params": {
+                  "question": "SafeToCall returned caution: issuer-controlled token: a single key can upgrade or freeze it; this is common for issuer-run stablecoins and is listed so you can decide\nowner/upgrade authority ends in a single key (EOA). Send anyway?"
+                },
+                "why": "issuer-controlled token: a single key can upgrade or freeze it; this is common for issuer-run stablecoins and is listed so you can decide\nowner/upgrade authority ends in a single key (EOA)"
+              }
+            ],
+            "proof": {
+              "scheme": "eip712",
+              "signer": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+              "signature": "0x60037be5749e660533c32ccbaef5bb17315c1361385c12495e9e4f780a0abcdd514ea8f56af8b79c4e1fc43d0e88697092c535134e53c2a9ab5ab5db0b29be991c"
+            }
+          },
+          "responseHash": "0xf4e68aed96c536ecb41ee550df9690c1342edc2e41c5f911f99a8b29f9a4070e",
+          "verify": "EIP-712 PreTxCheck, domain {name: PreTransactionCheck, version: 1}; bodyHash = keccak256(JCS(response without proof)); POST the whole answer to /v1/verify or run verify_answer.py"
+        },
+        "signature": {
+          "scheme": "EIP-191 personal_sign",
+          "signer": "0x78585402AD09c20c006dF142ab7d7054B5B4B31f",
+          "message": "{\"address\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"block\":70190784,\"block_hash\":\"0x074ccd6444d8fa525abea882a43dc9756b7259b0be630f193eddb5275575aa9b\",\"chain_id\":8453,\"response_sha256\":\"0xdd9e9c2a316f0982c520bc2909a62bdcd1bfd4ef660b818b385be5630df692a0\",\"schema\":\"safetocall/v0.2\",\"service\":\"SafeToCall\",\"signed_at\":\"2026-12-14T06:08:52Z\",\"verdict\":\"caution\"}",
+          "signature": "0xf1f76b6d8db23a20cdbfcc69050062d05dc3ec9179f35c975d8cc2e5f3e012ce2ff8d16ef3aa6045270aadceeb3211afefc5f3c8906fd199a62cf0acef4776b31c",
+          "verify": "POST https://safetocall.xyz/v1/verify with the whole answer JSON as the request body",
+          "pq": {
+            "scheme": "ML-DSA-65 (FIPS 204, pure mode)",
+            "scheme_id": "ml_dsa_65",
+            "context": "SafeToCall-answer-v1",
+            "signed": "the UTF-8 bytes of signature.message (it carries response_sha256)",
+            "public_key_sha256": "2ddb1532a14e35646bf503c42ec376342a92d68ee15aa2e06134c60e8c9acaf6",
+            "public_key_url": "/v1/signer",
+            "signature_b64": "ZYsNBBtYXQo0dRxpHBZYugK0iR7I69OHMJls/ZJRERFNa4LF/wNeWp43jHpeZNV4iMehPqnqLsMGir1RcMnxcYFmW6zWqwjL897twELtOpzkzKFWZUltC+nBsKJ+11pUze0Kmr86BXgiFoLNj5jAEQ74h791IA6lU3pt+/yLpifzgzzom4LRUmp1Y5X92NqlbEXp1PtNL6raOB1pZPZS3VQAklyY0OGXSi0kph4mEl6POfsEHWDina1FnPvpwARzTN2w3pXwfMfRLq1P3wyN7KwzRe/ieRHpFENm5AhXhv1e1JeGHHCQwmlzSg5Exd4fTIKuYL8NzgKOf7LDljh2GXkpZUni1iP41zppXq9yR7lkVS1raX+SrifGVlJvOIe3Cyn0DJvwv8bBWvEHplcS/SFSP4mKcoac6nKN+7VrV4sERuGEOShUVXda4rcDPqbg2sG75hhSKMtoG0o9jebGUZ3htPANEz/UYYl6AILAV0WFoKn/MGna22hOdRyY/Pd8MKYo6iDbmgCBf/WdOSYvb/9JdmyQ+1fk3/EQ78XOWGcNkfxR4OjNL+V9/qN0Xjfa2QW6zUuwP53UB67GWPL2dNRAjo57Y5cYOYo1u6w/fP69KpbRGuTjjltA2FtApqs16ayus+JyjemRJf2qc3vOwHPUAEKg8RHkKHFA7Qp0qkWzZlHLYOxqZ+WZuHFWc+3d7w531/PqC2Ml8oeaIEZ4YzwE/F4Q2alLIEoByW0/WzFgXgRUEGoZWKQIU5bSWkGkiuDu+9EQ0oOOgMoDi8wzL0vxHt2u/fTJ1ozgUB2Rbn8qlS3IA4VDYPSkWAEqUe/OgMF7+Vgvl4oa1zo5ZmSe2Rfpuo9XVHiCsxoIGtWHBkiANFCvbAy3a+gNBWZb0Hle3FlZ4vSKLi+fF5JstgWKaAlnZIVEk2MfP13lphmEw/eic6cA10Ym9iBNjoyacC4NEPMAA4TLqs21z5b5NgYJY3aWEI2SAlzvDEj4FRjp80akJRJ4wJaEt0qBt9U727TgwgVfMWbeBu571bheVpD/5P+SMJz+2kGQlrnTX7sFUJvGD5whZDXGpZ8PI0RiDr4qvNUDVgrzpj0gxRFphJiuLRPL2UxsG73WscgimmF8XRT+qvI0fa4IMMXNLiQ04zpSCPccor0+sOt8Glky4KEHu5qNeeiFi6g/Y13a37YaOe9KUlW4TOU5ME2c3CEDssHiL1MnQvYthcM9BLZ61+Pn/A4ZhR+lLgy+VR8MBDBM/H9+cNmFkWVtzKNeMn7xEh6F72wljTkZt6VuIzIaEi9sXvbjilB25LP2Oy1Nd05tK1CdUxyIabOxZNSgYRguabrAfngy4+qTWAZA3CxAXYvbAmH6SFsWZYOzMsFMOGeR0ZkTxb/zSXhR/uwmjRMEMGJ0TiNHM5E8QXsGAWkD4OTToKCNLKabSNaD2JlzfaopVF4LVjtKMegK8OfVdt7zzJxZVFSIw98Luv3RdY9TGFV8V4e4sryv/3bzesFqVQ55SE5rhpckBxcbZTPVdFldQvEU5HeSRu6sRTTvoohlLOs9rXswio6xKtRUhhwQQeSjVYFLxZYchDYudpvg0QJO6tk8hUjE/bAZJwIrFGiUPbsuznwqILpVW/rqh7zJYXXpTMyBkbNWa5RkLVkzVKQ/QmIieMaO4s4xi5NjBqW/kvgvDv5WOjKok1WM8tf99RfMhhoZFkdgPjKrbHOpOHtSZ9JKewl9pUFILXFdPoRC17HsKL3fyK77PO38qoMH7mtKovsS/Snj2KkyLgrawDU+7L+52B1YZCftXc0oz19gThL63+tDXZ5+i795PV3xcM4d1b66CxsLLFNqTcpsHytoaD2v6NrGYdAqFwIXkHiXIsZrH8W4fotWOQ7nq3hyV8D44byYfAVuo6bcuWdTz15Crc41jQP+op5sCMiiyFb23SMDt8rWRqZOVDypRBc3ooxLTGKVtaEXSsJ2wdPOMqcSP4Snit1KoHokJ1KlZJ+Q6jl1SrFI7DbltK664T3e1mFeAMOKbAPg7kaO6TAzNTneQWhLSorJkzb+A0opLuLlIyqEb/dM6kydErBeQxRpb8O1Jkkx1FCTyuH9dn2qNIGq8K31Leq0YhFK72FtDyff/2ePzXW93/F+igOjBHZ4y+XvR7QivfMZpOpRICuSV9K5wDeQAnti4WQiREmiU42StRvJIqEnCtMpNt9KzT72jsFk1aBeMLGHAGTqi3J1ey4g0J5DVH5te/V5k3b3rITZD8cjA9/Wbi9ybOP5TkQjip6kFM6POxsY+W3nAAV0JLtNiAwNxmY6e+H+JbLLGolSKM3AxHWSFSHXM2lNSkc1XBxWLFZp+QxRwx2HEpWalpXepFtLTsoRnPAHr85qWVSC/Z0FU3wxGX1GX/yn9nr7+UM8tKD4DQ1YRWxFBmqbtig3S4Ev/J1VDauN0zep8jfHhtOm4Go7zKy0ijHqPR423buZckl59fQfBsvE57NSx9aV5C5BMAmpL13Tg0Yo17O0Oslk339yP9gNyS/s+djT1DO2r3WUiQGnO7bMfGC412/QmpjEKZmpsAnJ2+gyarTI1EJbfOlBwfr7Toyvuzo58/YyVjLKAkVYFYk1EN7AGzb7BkJAgMZakw0PUUC9gW6ra/V90lD271GnQQ7NUSwEPRfscqG6EAGOMLpFE31y1y4414E93QJ/8OmPFtZwW1PXSbhoTOLAxOBJmA2mk1/xTewEBc4GkHsWo1Vc055J3/4JfWZa8Cop+QAOKqa2pQ0nPvGkbi6TJpHtuhEVJqnvHo748eBSiTjOcLrWU/GBPo+RNpx3POlBQjkNATauprO3DxLtVD8CDN/l0fembgZURYxAe6ZCctoewJSu6NPJXaVqhLI4+vnRSqTF2VTSWtaE6bn90QdDtA4f77DNBTf0S79s/ofKQhnUmdbg6OzkSFFh8/Y1P3VI6URXRqnEkVLW8SOICfVXyIjO/znlDULrobLE+HYB/+xgaNEGclXe1YIXcT+Fw+BveozpeJF0Mk42D0+5cLNWroAlTorfMQEgvSEpgDU70pbRl4dqoUwSMsJMOMoOLGtTmfTlcbQZ32S3BT2VrCetILmaskhgrUI7hzBvJl1b8LWz79jKWxXRa3dTcA0wV8jNkehROAkhN5lkWrRVWzeb6Rl9hwGljMG/W8ZuYwmEOl06wDVyR4OWCBkSBXmcsUj7WvNwfqE5I0b/m6oDfmNqyE1v84Rv+Y46YkjuXVhJ9P4XQroKA9ktkzU3q+Z9hEZSwNSbR4WikSbj2h4R6lz8NZVm2hcEOefPX5xeduB+n/z+A+ev9x3GB7FkEQLjepkG/k4lIRiu68ZjSUxmXJbC8n5poiEx1dc8GB2loFGep8c6oJO148fmpyhAltE3Vx8V+94wVTmF6fJRBx7CLPZIWE8sDd7f/I8yvwRrj+oLEu9TPYJW/G2TMIwRLo4ijjXmKUGfpZr1bUMhyRGGu//RmNtnW55nNuFkncEE6GV2AAUa93HNjdMS8rNTQfy9NgSHhRzP1Vrj5io9n+PyWsCLLBWD1bvEqFodt2TA7NED5ZO6Zd/RBVNzW13UnmfmsHEWD3fy8th2JdAoZ/hgImAKthUmaHbBg2oECly5Ms2hJKcjJOiK+aJqd+rlZpMua4YsgxNDgU/4DANFbzHWnquqiwPprMBxovLRwuKF7gx7/0OvgkfDagbN4ZjaCxxAE1S7xAFdj6ldbeIPCIhW5ensjXTG5ZbOUfhMAvZ4gC1ZpdY/mbG8IeS1Wep/JCHv41iaI9qDBnRWfJ5Pex+XlssBnm7Wsr8/2kd2AwY/8Yu1bgicRZdBaEL7RafLO2kU3bcmzAP0WcAW7IncJmFnyR1n2ACA91uZMx6IEL9P89GgN6WeSi32RD7KxYS5Ut9s5BLIcGw6JUm5MaVIKG82nWpNtjPPkCdybe/cr+U9yO6l/YUZ9LcIDHbMTzA9sRCxxQHozIZ7nVWRERPKqDE/9Fyo6sMnO9fyZpy8EPas+T509MH65FhW2aXSYpH6EFvGnq9Q7mkS+YxEc55hS11cUF6CoS5H/33NWMPiKbJHjyEvC+pMcYhTMMrv3YEQ8QSr751gUFUQvljhpIM0oM22lxsN00hLrBaibadaCjuOfnIM3eKqeyawSz3GPc9dPj5iaiwTZbHNVIe3z2/MvlVvaQJNpJWBZFHUxp6aFZeGRIpn3BkZnDG0tPXT/IIUz/RTemFeVCO0jJxcqD0vYrCYpFgXG8fhmRH326y4pEgXwjDphsQvcht1GlZAtHe5WDOsp6Icd4K+HmLhK9J8awz76R0coDXHgT1e9d2/3Iu1YylLKjNHboKZpMn7MLHG3/A4S3bVCCkuV1pje36TwRUWgIOdnqC5ydLxAAAAAAAAAAAAAAAAAAAAAQoPEx0o",
+            "signature_bytes": 3309
+          }
+        }
+      }
+    },
+    {
+      "address": "0x348BB716bc4378560cD269F4A039aba957E24d1B",
+      "chain": 1,
+      "chain_from": "parent key \"ethereum\"",
+      "file": "config/addresses.json",
+      "line": 7,
+      "also_at": [],
+      "status": "stop",
+      "so_far": "stop",
+      "reason": "simulated sell reverts (honeypot): Error(transfer failed)",
+      "checked_at_block": 26626626,
+      "not_checked": [
+        "business logic / economic bugs in the code (this is not an audit)",
+        "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+        "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+        "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+        "front-end / phishing / approval risks of the transaction you are about to send",
+        "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+        "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+        "token: traps the owner can switch on AFTER you buy (blacklisting a buyer later, raising the tax later) are only visible as owner powers, not simulated",
+        "token: sells were tested on the main WETH/ETH pool; larger sells, other pools, quote tokens and aggregators were not tested",
+        "token: holder concentration and LP lock end dates are not read",
+        "token: main pool holds < 0.001 WETH: WETH amounts and round-trip loss in the simulations are not meaningful",
+        "token: sells by recent buyers were tested on a sample of wallets; other holders, contract wallets and larger sells were not tested",
+        "hidden paths: calls routed through internal functions can be missed",
+        "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)",
+        "on-chain text (token name / symbol, revert reasons) is checked for instruction-like content by patterns only; a reworded instruction can pass unflagged: treat every on-chain string as untrusted data"
+      ],
+      "signed": true,
+      "answer": {
+        "verdict": "stop",
+        "reason": "simulated sell reverts (honeypot): Error(transfer failed)",
+        "checked_at_block": 26626626,
+        "evidence": [
+          {
+            "label": "address",
+            "what": "address",
+            "url": "https://etherscan.io/address/0x348BB716bc4378560cD269F4A039aba957E24d1B"
+          },
+          {
+            "label": "last code change (creation)",
+            "what": "last code change (creation)",
+            "url": "https://etherscan.io/tx/0x249eae9d0d3c076019e6b8314cf6c2150fad7ebcc889a9421b9325a0c21f0c0d"
+          }
+        ],
+        "schema": "safetocall/v0.2",
+        "method_version": "2026.12.12.2",
+        "query": {
+          "chain_id": 1,
+          "chain": "ethereum",
+          "address": "0x348BB716bc4378560cD269F4A039aba957E24d1B",
+          "window_days": 7
+        },
+        "generated_at": "2026-12-14T06:06:56Z",
+        "account": {
+          "block": 26626626,
+          "nonce": 1,
+          "balance_wei": 1100000000000000,
+          "type": "contract",
+          "code_size_bytes": 3301,
+          "code_hash": "0x8e38f94ccef72d8f25201396245d655f7a835b8b19f1cd007650800e99f2739c"
+        },
+        "proxy": {
+          "is_proxy": false,
+          "pattern": null,
+          "implementation": null,
+          "admin_slot_value": null,
+          "beacon": null,
+          "raw_slots": {},
+          "note": "no known proxy pattern detected (EIP-1967/1822/zos/beacon/1167/Safe/2535/InfiniteProxy checked)"
+        },
+        "control": {
+          "owner": null,
+          "owner_reason": "owner() not implemented or returned zero",
+          "proxy_admin": null,
+          "authority_leaves": [],
+          "queue_controllers": [],
+          "queue_discovery": {
+            "coverage": [
+              "pointer getters roleRegistry(), authority(), ADDRESSES_PROVIDER(), POOL() read"
+            ],
+            "errors": [],
+            "safes": [],
+            "ms": 45,
+            "status": "ok"
+          }
+        },
+        "quantum_exposure": {
+          "version": 1,
+          "controller_type": "none_found",
+          "path_classes": [],
+          "paths": [],
+          "fastest_time_to_react_seconds": null,
+          "one_exposed_key_no_delay": false,
+          "exposed_keys_reach_quorum_no_delay": false,
+          "paths_with_unknown_signers_or_delay": 0,
+          "chains_read_for_keys": [
+            1
+          ],
+          "notes": [
+            "no owner, admin or multisig controller was found by the authority walk",
+            "role-based powers (access-control roles, proposer roles of a timelock) are not enumerated",
+            "multisig modules and guards are not read: a module can act without owner signatures, a guard can add a delay",
+            "signer contracts nested inside a multisig are not followed"
+          ]
+        },
+        "code_history": {
+          "creation": {
+            "block": 12338186,
+            "time": "2021-04-29T22:50:42Z",
+            "timestamp": 1619736642,
+            "tx": "0x249eae9d0d3c076019e6b8314cf6c2150fad7ebcc889a9421b9325a0c21f0c0d",
+            "creator": "0xbe150AD56ea4B165bC17dD81804600Abb3dC68c4",
+            "source": "verified-source registry + chain receipt"
+          },
+          "last_code_change": {
+            "kind": "creation",
+            "block": 12338186,
+            "time": "2021-04-29T22:50:42Z",
+            "timestamp": 1619736642,
+            "tx": "0x249eae9d0d3c076019e6b8314cf6c2150fad7ebcc889a9421b9325a0c21f0c0d"
+          },
+          "code_age_days": 2054.3,
+          "code_newer_than_window": false,
+          "code_changed_last_24h": false,
+          "upgraded_last_7d": false
+        },
+        "source_verification": {
+          "address": {
+            "verified": true,
+            "name": "ELongD",
+            "source": "block explorer"
+          }
+        },
+        "hidden_paths": {
+          "method": "analysis of the deployed code (no source needed); best effort, some paths can be missed",
+          "signals": [
+            {
+              "level": "info",
+              "id": "delegatecall_present",
+              "text": "code contains DELEGATECALL (target not proven to be changeable)"
+            },
+            {
+              "level": "info",
+              "id": "call_storage_target",
+              "text": "address code calls 4 external address(es) that can be changed after deployment; whoever can change them can re-point them"
+            }
+          ],
+          "address": {
+            "code": "address",
+            "opcodes": {
+              "DELEGATECALL": 1,
+              "TIMESTAMP": 1
+            },
+            "calls_to_storage_held_address": {
+              "CALL": 4
+            },
+            "call_targets": {
+              "CALL": [
+                "changeable",
+                "changeable"
+              ],
+              "DELEGATECALL": [
+                "computed-constant"
+              ]
+            },
+            "call_target_analysis_complete": true,
+            "transfer_path": {
+              "targets": {
+                "CALL": [
+                  "changeable"
+                ]
+              },
+              "env_reads": [],
+              "complete": true,
+              "no_transfer_functions": false
+            }
+          }
+        },
+        "token": {
+          "is_erc20": true,
+          "symbol": "ELongD",
+          "name": "Elongate Deluxe",
+          "decimals": 18,
+          "total_supply_raw": "13378008500000000000000000000",
+          "owner": null,
+          "owner_function": null,
+          "ownership_renounced": null,
+          "owner_powers": {
+            "found": {},
+            "method": "functions in the deployed code + verified source",
+            "note": "a function existing does not prove the owner still controls it; see gating"
+          },
+          "token_age_hours": 49303.3,
+          "pools_found": [
+            {
+              "kind": "v2",
+              "dex": "uniswap-v2",
+              "address": "0xC415B6B4A2540a5B50378039d4895f8c8DFC0975",
+              "pool_id": null,
+              "fee": null,
+              "hooks": null,
+              "quote": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+              "quote_reserve_wei": 1
+            }
+          ],
+          "main_pool": {
+            "kind": "v2",
+            "dex": "uniswap-v2",
+            "address": "0xC415B6B4A2540a5B50378039d4895f8c8DFC0975",
+            "pool_id": null,
+            "fee": null,
+            "hooks": null,
+            "quote": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "quote_reserve_wei": 1,
+            "age_hours": 49303.26
+          },
+          "lp": {
+            "determined": true,
+            "burned_pct": 100,
+            "known_locker_pct": 0,
+            "note": "burned = LP tokens at 0x0/0x..dEaD (min-liquidity 1000 wei excluded); lockers checked: UNCX v2 locker, Team Finance"
+          },
+          "lp_owner": {
+            "determined": true,
+            "method": "LP-token share of the token owner / creator",
+            "holders_checked": {
+              "0xbe150ad56ea4b165bc17dd81804600abb3dc68c4": 0
+            },
+            "single_key_can_pull": []
+          },
+          "simulation": {
+            "ran": true,
+            "engine": "read-only simulation (nothing broadcast)",
+            "pool": {
+              "kind": "v2",
+              "dex": "uniswap-v2",
+              "address": "0xC415B6B4A2540a5B50378039d4895f8c8DFC0975",
+              "pool_id": null,
+              "fee": null,
+              "hooks": null,
+              "quote": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+            },
+            "amount_in_wei": 1000000000000,
+            "sim_ms": 757,
+            "buy_ok": true,
+            "tokens_received_raw": "3737289",
+            "buy_tax_pct": 0,
+            "sell_next_block": {
+              "ok": false,
+              "error": "Error(transfer failed)"
+            },
+            "transfer_to_fresh_wallet": {
+              "ok": false,
+              "error": "Error(transfer failed)"
+            },
+            "sell_after_1h": {
+              "ok": false,
+              "error": "Error(transfer failed)"
+            },
+            "sell_after_7d": {
+              "ok": false,
+              "error": "Error(transfer failed)"
+            },
+            "sell_other_coinbase_gasprice": {
+              "ok": false,
+              "error": "Error(transfer failed)"
+            }
+          },
+          "probe_notes": [
+            "main pool holds < 0.001 WETH: WETH amounts and round-trip loss in the simulations are not meaningful"
+          ],
+          "wallet_sell_probe": {
+            "ran": true,
+            "router": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+            "wallet": "a new plain wallet",
+            "amount_in_wei": 1000000000000,
+            "buy_ok": true,
+            "tokens_received_raw": "3737289",
+            "sell_after_1h": {
+              "amount_raw": "1494915",
+              "token_leg": {
+                "ran": true,
+                "ok": false,
+                "error": "execution reverted"
+              },
+              "wallet_transfer_ok": false,
+              "router_leg": {
+                "ran": true,
+                "ok": false,
+                "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                "pool_math_revert": false
+              },
+              "cannot_sell": true,
+              "why": "token transfer to the pool reverts: execution reverted"
+            },
+            "sell_after_7d": {
+              "amount_raw": "1494915",
+              "token_leg": {
+                "ran": true,
+                "ok": false,
+                "error": "execution reverted"
+              },
+              "wallet_transfer_ok": false,
+              "router_leg": {
+                "ran": true,
+                "ok": false,
+                "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                "pool_math_revert": false
+              },
+              "cannot_sell": true,
+              "why": "token transfer to the pool reverts: execution reverted"
+            }
+          },
+          "holder_sell_probe": {
+            "ran": true,
+            "router": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+            "method": "recent buyers that are plain wallets and still hold the token; each one's sell was tested read-only in the current state",
+            "buyer_search": {
+              "windows": [
+                {
+                  "window": "recent",
+                  "from": 26626116,
+                  "to": 26626616,
+                  "logs": 0
+                },
+                {
+                  "window": "after pool creation",
+                  "from": 12338187,
+                  "to": 12339186,
+                  "logs": 52
+                }
+              ]
+            },
+            "holders_tested": 5,
+            "holders_cannot_sell": 5,
+            "holders": [
+              {
+                "holder": "0xdc904dafb5731ce9d3eec66fe81f4222b7da295d",
+                "balance_raw": "13914392256170007698613",
+                "bought": {
+                  "window": "after pool creation",
+                  "block": 12339084
+                },
+                "amount_raw": "3737289",
+                "token_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted"
+                },
+                "wallet_transfer_ok": false,
+                "router_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                  "pool_math_revert": false
+                },
+                "cannot_sell": true,
+                "why": "token transfer to the pool reverts: execution reverted"
+              },
+              {
+                "holder": "0x625419eb9d0531c178e5d57936c0d776461da0b6",
+                "balance_raw": "111336147142432495072366",
+                "bought": {
+                  "window": "after pool creation",
+                  "block": 12339049
+                },
+                "amount_raw": "3737289",
+                "token_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted"
+                },
+                "wallet_transfer_ok": false,
+                "router_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                  "pool_math_revert": false
+                },
+                "cannot_sell": true,
+                "why": "token transfer to the pool reverts: execution reverted"
+              },
+              {
+                "holder": "0x00951b67025dada0db1117876c9bb99f44f18d5f",
+                "balance_raw": "30817891062480877391974",
+                "bought": {
+                  "window": "after pool creation",
+                  "block": 12338741
+                },
+                "amount_raw": "3737289",
+                "token_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted"
+                },
+                "wallet_transfer_ok": false,
+                "router_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                  "pool_math_revert": false
+                },
+                "cannot_sell": true,
+                "why": "token transfer to the pool reverts: execution reverted"
+              },
+              {
+                "holder": "0x11ae9e4a7cf2f116b85bf439097c81025bc8e8af",
+                "balance_raw": "8832705804524133883728419",
+                "bought": {
+                  "window": "after pool creation",
+                  "block": 12338657
+                },
+                "amount_raw": "3737289",
+                "token_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted"
+                },
+                "wallet_transfer_ok": false,
+                "router_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                  "pool_math_revert": false
+                },
+                "cannot_sell": true,
+                "why": "token transfer to the pool reverts: execution reverted"
+              },
+              {
+                "holder": "0x3572c243efbd3024d2aa4dc7e3107d92668ea69b",
+                "balance_raw": "4296094684473012225632485",
+                "bought": {
+                  "window": "after pool creation",
+                  "block": 12338637
+                },
+                "amount_raw": "3737289",
+                "token_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted"
+                },
+                "wallet_transfer_ok": false,
+                "router_leg": {
+                  "ran": true,
+                  "ok": false,
+                  "error": "execution reverted: TransferHelper: TRANSFER_FROM_FAILED",
+                  "pool_math_revert": false
+                },
+                "cannot_sell": true,
+                "why": "token transfer to the pool reverts: execution reverted"
+              }
+            ]
+          },
+          "supply_check": {
+            "ran": true,
+            "total_supply_raw": "13378008500000000000000000000",
+            "candidates_checked": 3,
+            "pool_balance_raw": "3737290",
+            "candidates_unread": 0,
+            "holders_over_supply": []
+          },
+          "checks_passed": false,
+          "checks_not_passed": [
+            "the buy/sell test did not pass",
+            "sell through the DEX router from a normal wallet did not run or did not pass",
+            "a real buyer of this token cannot sell (simulated)",
+            "a stop signal was raised"
+          ],
+          "large_pool_test": {
+            "quote_reserve_eth": 0,
+            "pool_age_days": 2054.3,
+            "min_quote_reserve_eth": 50,
+            "min_pool_age_days": 30,
+            "large_and_established": false
+          },
+          "liquidity_unlocked_large_pool": false
+        },
+        "chain_part_build_ms": 3076,
+        "pending_changes": {
+          "source": "SafeToCall pre-live timelock radar (local) + SafeToCall Upgrade Radar (daily, server)",
+          "radar_generated_utc": "2026-12-09 06:00",
+          "server_radar_generated_utc": "2026-12-13 06:40 UTC",
+          "radar_covers_chain": true,
+          "coverage_note": "radar scans OZ/Compound/DSPause/governor timelocks that control assets in its watch scope on chains 1,42161,8453,10,137,56 (last 30 days of queue events); an empty list means 'none seen by the radar', not 'none exist'",
+          "operations": [],
+          "other_queued_calls_to_this_address": [],
+          "other_queued_calls_note": "queued calls that only move value through this contract (e.g. a timelock calling transfer/approve on a token) - they do not change this contract and do not affect the verdict",
+          "recently_executed_matched": []
+        },
+        "monitoring": {
+          "monitored": false,
+          "source": "SafeToCall watch list (local)"
+        },
+        "sources": [
+          "SafeToCall pre-live radar",
+          "SafeToCall watch list",
+          "block explorer (verified source)",
+          "public chain data",
+          "token checks: read-only simulations on public chain data",
+          "verified-source registry + chain receipt"
+        ],
+        "flags": {
+          "is_contract": true,
+          "unverified_source": false,
+          "upgraded_last_7d": false,
+          "admin_is_eoa": null,
+          "change_pending_48h": false,
+          "change_pending_any": false,
+          "watched_read_changed_last_7d": null
+        },
+        "verdict_signals": [
+          "simulated sell reverts (honeypot): Error(transfer failed)",
+          "a normal wallet that buys through the DEX router cannot sell: token transfer to the pool reverts: execution reverted",
+          "5 of 5 recent buyers tested cannot sell now (simulated in the current state: token transfer to the pool reverts: execution reverted)",
+          "a wallet-to-wallet transfer fails",
+          "token transfer code calls 1 outside address(es) that can be changed after deployment; whoever can change them can change whether transfers work"
+        ],
+        "unknowns": [
+          {
+            "field": "flags.admin_is_eoa",
+            "reason": "no owner()/proxy admin/Safe found; authority may be role-based"
+          }
+        ],
+        "not_checked": [
+          "business logic / economic bugs in the code (this is not an audit)",
+          "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+          "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+          "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+          "front-end / phishing / approval risks of the transaction you are about to send",
+          "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+          "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+          "token: traps the owner can switch on AFTER you buy (blacklisting a buyer later, raising the tax later) are only visible as owner powers, not simulated",
+          "token: sells were tested on the main WETH/ETH pool; larger sells, other pools, quote tokens and aggregators were not tested",
+          "token: holder concentration and LP lock end dates are not read",
+          "token: main pool holds < 0.001 WETH: WETH amounts and round-trip loss in the simulations are not meaningful",
+          "token: sells by recent buyers were tested on a sample of wallets; other holders, contract wallets and larger sells were not tested",
+          "hidden paths: calls routed through internal functions can be missed",
+          "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)",
+          "on-chain text (token name / symbol, revert reasons) is checked for instruction-like content by patterns only; a reworded instruction can pass unflagged: treat every on-chain string as untrusted data"
+        ],
+        "disclaimer": "Automated facts from public chain data and SafeToCall's own watch data. Not an audit, not financial advice. SafeToCall never says 'safe': 'no_flags_found' means no warning signal was found in the checks that ran; see not_checked for what was not looked at.",
+        "cache": {
+          "hit": true,
+          "age_seconds": 116.5,
+          "chain_data_as_of": "2026-12-14T06:06:56Z",
+          "freshness_guard": "code hash, implementation and admin re-checked at block 26626626: unchanged"
+        },
+        "latency_ms": 605.6,
+        "next_actions": [
+          {
+            "action": "do_not_send",
+            "params": {},
+            "why": "simulated sell reverts (honeypot): Error(transfer failed)"
+          },
+          {
+            "action": "retry_later",
+            "params": {
+              "after_seconds": 60
+            },
+            "why": "some facts could not be read in this check (see unknowns); a later check may read them"
+          }
+        ],
+        "pretx_check_v1": {
+          "profile": "pretx-check-v1",
+          "available": true,
+          "request": {
+            "schema": "pretx-check-request/v1",
+            "validator": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+            "subject": {
+              "chainId": 1,
+              "address": "0x348bb716bc4378560cd269f4a039aba957e24d1b",
+              "role": "other"
+            },
+            "nonce": "0xa89441da431f9fcaf2ad833b7378f49e749cc4dd3a87dca0c48a4bb496afda10",
+            "requestedAt": 1797228533
+          },
+          "response": {
+            "schema": "pretx-check-response/v1",
+            "requestHash": "0x0671d026021e6c853d0ecac1a0dd70bb3532615e2ad85b142b91caae80794256",
+            "validator": {
+              "address": "0x78585402ad09c20c006df142ab7d7054b5b4b31f"
+            },
+            "subject": {
+              "chainId": 1,
+              "address": "0x348bb716bc4378560cd269f4a039aba957e24d1b"
+            },
+            "checkedAt": {
+              "blockNumber": 26626626,
+              "blockHash": "0x03fa24d891073777ede482ec16a83a4d3756f49b2cb1d32b5a39acc8151fed60",
+              "timestamp": 1797228527
+            },
+            "issuedAt": 1797228533,
+            "expiresAt": 1797229133,
+            "verdict": "stop",
+            "reasons": [
+              {
+                "code": "token_sell_failed",
+                "severity": "stop",
+                "text": "simulated sell reverts (honeypot): Error(transfer failed)",
+                "evidence": []
+              },
+              {
+                "code": "token_sell_failed",
+                "severity": "stop",
+                "text": "a normal wallet that buys through the DEX router cannot sell: token transfer to the pool reverts: execution reverted",
+                "evidence": []
+              },
+              {
+                "code": "token_sell_failed",
+                "severity": "stop",
+                "text": "5 of 5 recent buyers tested cannot sell now (simulated in the current state: token transfer to the pool reverts: execution reverted)",
+                "evidence": []
+              },
+              {
+                "code": "token_transfer_restricted",
+                "severity": "caution",
+                "text": "a wallet-to-wallet transfer fails",
+                "evidence": []
+              },
+              {
+                "code": "x-safetocall:token_transfer_external_control",
+                "severity": "caution",
+                "text": "token transfer code calls 1 outside address(es) that can be changed after deployment; whoever can change them can change whether transfers work",
+                "evidence": []
+              }
+            ],
+            "checksRun": [
+              "account_type",
+              "code_change_window",
+              "pending_admin_change",
+              "control_structure",
+              "source_verification",
+              "x-safetocall:hidden_code_paths",
+              "x-safetocall:token_owner_powers",
+              "x-safetocall:token_buy_sell_test",
+              "x-safetocall:token_liquidity_lock",
+              "x-safetocall:token_supply_accounting"
+            ],
+            "notChecked": [
+              {
+                "code": "business_logic",
+                "text": "business logic / economic bugs in the code (this is not an audit)"
+              },
+              {
+                "code": "x-safetocall:roles_not_enumerated",
+                "text": "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces"
+              },
+              {
+                "code": "offchain_keys",
+                "text": "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)"
+              },
+              {
+                "code": "x-safetocall:dependencies",
+                "text": "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively"
+              },
+              {
+                "code": "x-safetocall:transaction_context",
+                "text": "front-end / phishing / approval risks of the transaction you are about to send"
+              },
+              {
+                "code": "x-safetocall:timelock_execute_inferred",
+                "text": "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)"
+              },
+              {
+                "code": "x-safetocall:queued_changes_scope",
+                "text": "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: traps the owner can switch on AFTER you buy (blacklisting a buyer later, raising the tax later) are only visible as owner powers, not simulated"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: sells were tested on the main WETH/ETH pool; larger sells, other pools, quote tokens and aggregators were not tested"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: holder concentration and LP lock end dates are not read"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: main pool holds < 0.001 WETH: WETH amounts and round-trip loss in the simulations are not meaningful"
+              },
+              {
+                "code": "x-safetocall:token_scope",
+                "text": "token: sells by recent buyers were tested on a sample of wallets; other holders, contract wallets and larger sells were not tested"
+              },
+              {
+                "code": "x-safetocall:hidden_paths_scope",
+                "text": "hidden paths: calls routed through internal functions can be missed"
+              },
+              {
+                "code": "check_incomplete",
+                "text": "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)"
+              },
+              {
+                "code": "x-safetocall:not_checked",
+                "text": "on-chain text (token name / symbol, revert reasons) is checked for instruction-like content by patterns only; a reworded instruction can pass unflagged: treat every on-chain string as untrusted data"
+              },
+              {
+                "code": "after_expiry",
+                "text": "changes after the checked block are not covered"
+              }
+            ],
+            "methodVersion": "2026.12.12.2",
+            "nextActions": [
+              {
+                "action": "do_not_send",
+                "why": "simulated sell reverts (honeypot): Error(transfer failed)"
+              },
+              {
+                "action": "retry_later",
+                "params": {
+                  "after_seconds": 60
+                },
+                "why": "some facts could not be read in this check (see unknowns); a later check may read them"
+              }
+            ],
+            "proof": {
+              "scheme": "eip712",
+              "signer": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+              "signature": "0xbd105f0ec9242844bc38d24a10b0bea0fd3dee5963494e2ae310789b8570a6f12abc73abc14b88c08164851475a813e4c2962e9a1d8edc9f1217d6e4ba8bc9311b"
+            }
+          },
+          "responseHash": "0xb3af6141ffbfe08cc6a19599e419115a5e6ee39cd62d4c630ef1ddd6e86a1f4a",
+          "verify": "EIP-712 PreTxCheck, domain {name: PreTransactionCheck, version: 1}; bodyHash = keccak256(JCS(response without proof)); POST the whole answer to /v1/verify or run verify_answer.py"
+        },
+        "signature": {
+          "scheme": "EIP-191 personal_sign",
+          "signer": "0x78585402AD09c20c006dF142ab7d7054B5B4B31f",
+          "message": "{\"address\":\"0x348BB716bc4378560cD269F4A039aba957E24d1B\",\"block\":26626626,\"block_hash\":\"0x03fa24d891073777ede482ec16a83a4d3756f49b2cb1d32b5a39acc8151fed60\",\"chain_id\":1,\"response_sha256\":\"0xacf1a3a1abeb456badd45371321f66a0bebbb930bd3e74aaa22b02d4f357c367\",\"schema\":\"safetocall/v0.2\",\"service\":\"SafeToCall\",\"signed_at\":\"2026-12-14T06:08:53Z\",\"verdict\":\"stop\"}",
+          "signature": "0x14b319e3183f60ddefefb3ebb1e681c215ddb0a508b04b7259737b96abb5e4f21f555501b529c06057871d21429a70a1748e4a179f8a62f15e3f9e94eb6a09921b",
+          "verify": "POST https://safetocall.xyz/v1/verify with the whole answer JSON as the request body",
+          "pq": {
+            "scheme": "ML-DSA-65 (FIPS 204, pure mode)",
+            "scheme_id": "ml_dsa_65",
+            "context": "SafeToCall-answer-v1",
+            "signed": "the UTF-8 bytes of signature.message (it carries response_sha256)",
+            "public_key_sha256": "2ddb1532a14e35646bf503c42ec376342a92d68ee15aa2e06134c60e8c9acaf6",
+            "public_key_url": "/v1/signer",
+            "signature_b64": "LwUrZ7igFwJCq8IDO91rzYlx7/9LiXwxG/B5abxofF+662bUgMjE00D9/CxpjD1v0nSh0s+kTWn6M7LqSODep93TGpRFBS2UvRFr98OhGhswp7Rozln6A5gThlqZwC8KU42fWuD0CpxhwKw+Zb/HqnoSSFJSVz1P9d6OvA83TZOil/T1aRqDcKI2Ua2dAzeAXSUri7cGqbonvQeVTJPafiwo2HL98qRbBtpUgmdTrF2Wxk1rVkINCTgvhdsT4nQ3Ab5OpR0fOL/4tYojq48jRzUgCwR94BvOmZTE5On0WqlJk+c/bVF+y/p+4n0B0LgIOswo0bZvQbIFuUod1yN+IvX9vsv5N8ravQDnNabrY2jxG3QNwEyhOn0IkDkTatnxvpDvqashneZIruQjdr8OzmhzlhetFHxQpKLxeu2DnG4QUf4QKRTLRtaVilg0C0nDzWvXqSQcS/zaDnN0K6yaaMQrwccVv2pjGWdG/V51zsT6KMj81JMeAcxVkA8KoaAJ4b2XTfL2k5Uz57hpTta/GMscSvfHdeGH4vXoXfE1W7Blu63SCr9h3DsGz39E39mXLMLCoVpbaBoVWvMdJCcai7Y9cQ3+nQOmFMYTWrY8mBMvQPVaRDtVwx8pf5sgGEDxnO6OA0Ow0Nd6RVnb+q5pUBrwf6Su71mvguuDdQfgyEaLeg/QvTajuhRPevihjQionKFs5LnFlaWShPioPNDfOmVo+KDjpob2t+nIIxkJN3Y6E2+7kHH/5CU4e1Bd9gsW/FZVLt47Oa9wSjTP/1WqCldwcZ6PDv0D64FtWLaDur8PBP+hiAw3spqf+J1JKepatgp6jCenknAbeynuB+SeFoulAg3e0zT9d+GrkXQqqVi1uZwJn46lLn/+/9X9ffTnOK6ChRav3eKqY/d9xhnn8QZPInZjnGYZmfqm32tqp9g3GS9q2S9JjunYWaVxF6Z1rqrjUMwxF0DpTG6bLNXbhiIJ4PytRT756xNDrtCVvBl4vYjQa+YBzMUZFmp70juLKJ0if3kKrGC5Sp6HKTJrCsR4XoqlzsqaUqRQLtD+KxR+aiqGDnkDdlwUemePgGxtR5w5CBIEYduwBxObxrrdjGkZrtAdRFmUs2aNZeW6x7s+NfZUKiHv8cGbZ5ghM05wsj9Z/yExwXC3oQgfuYsaStVbuZXsz9CVNnuhTmgor14sfjbAtazdF7281X/xddQcwn7g5u9N9yK3hGWHO1g+NUfVTWDg4hRUIc57Z5sJ2OYE0McpiLDG+X7JLNIAeHwf6Z7/EZXxjhfslJbIieIxOY/pJUT0ZqWjYUFnA6WsneiDRK7vlKS4FBSFSl3GFoeTIYMc+xIIi59CnhGWZy6XfbZToJQNz83wSKXsclBSt/biyBC7Ex07IUo+HrrJDN9uEJS24cU7FyTx03nBb/wUnOnagqnLB0uvi6W/suEi1zQuT0xLiNO7c5UruHDYsBooCud2IKSU06bn6EMIGk6THgyjtngOZzQRnEB09OgFeSKL+hF3o5VYDqZO1CpY9juMOW1J+dFN103VIhFv6Yuok8IrZ9hm4+bUu3wf5yn94FvogCQWCmBmeUE3tFWZkq8nwiKv/AASRcXW4EuUKwWk6dCh5UsrGphvA5XspV7NVugHDI0+kN8pFmDYgT0jcSJVMX3T2PkoEUdeNsj+HQFyDJEs8JJl+pa6Rg0vxpw5zZ03nEKE4hSU/Nf251n1PkJ+ifS+4rDWKkn43+Qt0I8dl6I8kQzYvtCjmENd2HmXssDqn+BEe2kAfKZq5O/CE6R6v5DB5QR63vZgNGKD77j9XwPJ8bhL06Vi9mBUkCWSdAYEOZDaMKUoWkpIkZTYrOXa0ufI2c+cQ4a3SU1UwAivIZi8bP6DWpwHPO9dOJAvXS3xSN5uxHEo10hFjGRcHkVI6Mp1zU9I/R7fIoQVpqt/cyB8YclbmQ7KBAAKQyv0xdW0xOvbLKlL9ugA0JSKizXtHhQTD+dO14O4O33lH6AkkjgQn0XYIM4d13hdM8+kZWK2oz9xMnzDmwnHDYJO0a4e1dIBZWKxfCVgNC+PGjzjnF3eHg5aY6n8xiEbPr/bO2ycRZxX2X3cxqdEIMxmobJflxsb1+WlJQZjLK5fw0yZhCvUr+0Xs7W+FxfYp6uFhVBdXh3Tw0Niwba3paNTPJYbuFB3hAH+HjvQf93XxjtHYVSHFW17RVPd+O2CzSCiQ4qrHmyn8t4ET2D8fnb4ojagkwFkzrJAxtOmOSrg8tJw8NWcZCPlUpLvBu/TPzhBqIHcMLRkt9h/BiM96NHjTsJNArlsNNLxLT64Hp1hLGoMsBTkeleetrTq20Oy0h2tJZWxuMUmPX5N+nDW3UtJ8Mlmg6HEgU5jxAb4/+Fr1Mf0v7bEPMLrxqzgBhryZnhX6aBE5jLtlP27tyB01P6/EO4bFziBGCjZayAj8H+BYERmfN/uFmLBuWDB9p9rg0MSew8Ma8zw242baUai1kmf6ARkORgnQ8Uy1Ptl3j3aN5f/QdYGPLB0ONIpa4YPwjVPfpD4vbWFaP7Hh04bDclR5PXD+7hGtIWI6GrFd3cLD8Y4x5yrjzn04JXL4HgoHp8T+SqijgMPynslwNGa9yrhFVITrwVwd7Aa5WTdZB/iIAPPknXE4pVH0geOF+qkJQHwKH0R0r/U3JXaozcgtyOM59cPkKY+vs/dA5GClOCyAqSYpzqjNOgiwRKtZDiyKBWp0sE81LmYrTpw3JQ60KSHszOxRwD/MoHyJ97p4tT8gOzyoOL9Ldj5nqZ2QUobjSZ0rI+8+X3XeAv5dIn+edcjmBmH966bNAmDRiuJqJlvpgk99xpcQ7Ar2TWBJP0it+OgW7e9HKq8RayJPFnjNwYi7Fo7ZVjBg+ZEWsmIxJ8MufJqRtMW7CaG/DHxNQrsZCLHzTiYpB4EyVc2aj8blcjUceYweO5ophY9BlJvgEBwsP352qeFpbt34GEUOJxUcXKyj7aYaKFluEUnh0GuZ/tYp+h5XA3rgZnSUVXMVEOSzmPp22rIo6zHxyVC3d6wJxT4LAjzQ991TgD0j31Tb2PI+DYxZ6pN5HXujpmz78d1ixuTbb7LWZCqSXTQFbHIgF/NPk8/3Dv3bHHe/8YvBDKtqbkfPQhPXs8121z39k/2/diCYqddRzEBUGlUiW0MP2uIz8uY93wuvEK7PMalMyS3rt2qaiq06qZ0eDJN6E/cUZqO8wezcgDkVN1lPSuHBpIwpxUKIOFTmUEfooBp2oemNWLKTSO9YubVrxt8Ds23GbSLMMAoqRm00/mo4fOP740Tlw6AaCpP02FWq3XFy6ZquUxp7SdRAPJDWLFN+GoXoLMsmdWBye1z2CuAxs+wP+9kni6XUyU/rRRNk+Ndi3/zePh0/OUvrg0Jc+KaKnWkn5CSz6S2YFsmUfRbKxeFXyHFn2mn2UFTufNT/QrjweW7tUXiDAneI4m6OkVznXWrs8z/Lm/RvLBJmzzW3ORhMZj5Pi+74OfFjcE2m8xLq7xoeeauFnt13L/frVJJlx0S6FcLH891smpj62xYE7gz2hx36bU6/ZoXdzOW8QT/YcmFNXxWQFvdPMX3fF8PBaycNpkRdEPHxIB1qwGiMpcTxpwyl4M6uMUES/w2ngnekeKE+HHOxrzxr2NVgzj7+KDxUbhUvqPnI+ISEOhSRilkNdlzpqcZznC+mR3qu/oFcAP6TkTwQtrm4Gu4Y9OxOgidSt9blfy/EgAORrstCl/mNtxmxACfmgAhpOfd2VqJ3vAUtjmqXCEGFHSRN4TnOkoYSgAObFJc+gxbYRE23NW1aY/Xln+5qiF4wlAZNfHVjdSDiJFYDgDTnyts1dnSQ71o8vKrAmM2DBbArmaMqaLWinRngu+gbNKoOvQgHXNtKlaursv0OKn7MofPO5Z3OSXVmO3zjpaxhMapdmHjdQLrzxCqflcnMxNEesCK+em+Bm4cS1m++ZGkQ9rxLVHM6X0/C8ZpR8BAU6rm33fvXiM8RFEm037yIOkghzSYz7veTu1sbRzfClLUlyhYJN49rUenfLQAvpO/DUZG3YkKbej/5xFDMc1klWCe1crLmIyEofEfnxyCM9DaDjt3iFYGvcwap6z9HLFx5vAdbjkoCYCFEVjrLAAulg+1bd1SXTrL9svIFKEi/cjYHkUIUnMosBjvTAj9DQsdjEbzcvH9weW/Jd23mS9juImd7oDoL0cC3XS6pZiY76e4yBMxbureuxVO6z9esn52VvYalaiMA0lP3kJtP0DuGMAiupiXWNbNMvGpXBBQebtmyziHLwSxT1DkKYwHg1lhkySYr+elvaF8Al2LX/gOFmtz6/gAFBobZGZ9rrGzx/8Ldn6tu15ylaLMAQIqdXqv3+D2/3+SwOP2AAAAAAAAAAAAAAAABhIXHCYr",
+            "signature_bytes": 3309
+          }
+        }
+      }
+    }
+  ],
+  "skipped": [],
+  "removed_only": [],
+  "excluded_files": [],
+  "stats": {
+    "files": 1,
+    "filesExcluded": 0,
+    "longLinesSkipped": 0,
+    "addedLines": 9
+  }
+}

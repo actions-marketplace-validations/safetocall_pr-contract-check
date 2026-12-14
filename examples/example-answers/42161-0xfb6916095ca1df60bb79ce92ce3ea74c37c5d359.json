@@ -1,0 +1,35 @@
+{
+  "_synthetic": "test fixture written by hand, not a SafeToCall answer",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "_synthetic": "test fixture written by hand, not a SafeToCall answer",
+        "verdict": "no_flags_found",
+        "reason": "partial",
+        "complete": false,
+        "pending": {
+          "retry_after_s": 1
+        },
+        "not_checked": [
+          "business logic / economic bugs in the code (this is not an audit)",
+          "synthetic fixture: everything (no chain data was read)"
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "_synthetic": "test fixture written by hand, not a SafeToCall answer",
+        "verdict": "caution",
+        "reason": "owner/upgrade authority ends in a single key (EOA)",
+        "complete": true,
+        "checked_at_block": 123456789,
+        "not_checked": [
+          "business logic / economic bugs in the code (this is not an audit)",
+          "synthetic fixture: everything (no chain data was read)"
+        ]
+      }
+    }
+  ]
+}

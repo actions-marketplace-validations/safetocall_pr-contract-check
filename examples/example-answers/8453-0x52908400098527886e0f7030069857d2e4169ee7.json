@@ -1,0 +1,15 @@
+{
+  "_synthetic": "test fixture written by hand, not a SafeToCall answer",
+  "responses": [
+    {
+      "status": 200,
+      "body": {
+        "_synthetic": "test fixture written by hand, not a SafeToCall answer",
+        "verdict": "no_flags_found",
+        "reason": "answer without not_checked",
+        "complete": true,
+        "not_checked": []
+      }
+    }
+  ]
+}

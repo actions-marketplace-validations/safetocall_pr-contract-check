@@ -1,0 +1,5 @@
+"""Addresses used by the keeper."""
+
+# Arbitrum One
+ARBITRUM_VAULT = "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359"
+ECRECOVER = "0x0000000000000000000000000000000000000001"  # precompile

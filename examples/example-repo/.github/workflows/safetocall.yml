@@ -1,0 +1,10 @@
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  safetocall:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 2 }
+      - uses: safetocall/pr-contract-check@v0
+        with: { api-key: "${{ secrets.SAFETOCALL_API_KEY }}", default-chain: "8453" }

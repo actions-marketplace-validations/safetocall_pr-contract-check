@@ -1,0 +1,124 @@
+name: SafeToCall PR contract check
+description: >-
+  On a pull request, finds EVM contract addresses the PR adds or changes, checks each with SafeToCall
+  (from public chain data, before anyone sends a transaction to them) and posts one comment with the verdicts,
+  reasons and not_checked lists. Fails on stop by default.
+author: Shahar Avraham
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  api-key:
+    description: >-
+      Optional. A SafeToCall key from a secret (free developer key: POST https://safetocall.xyz/v1/keys/free,
+      100 checks a day; or a check-pack key). Empty = the free tier without a key (remote MCP, condensed answers,
+      30 checks a day per IP, at most 10 addresses per run).
+    required: false
+    default: ""
+  mode:
+    description: "auto (key if api-key is set, else free), key, free, sample (demo addresses), offline (recorded answers in answers-dir)."
+    required: false
+    default: ""
+  max-addresses:
+    description: "Most addresses checked per run (default 10; at most 10 without a key, 50 with a key). The rest are listed as over the cap."
+    required: false
+    default: ""
+  fail-on:
+    description: "stop (default), caution (stop or caution), or never (report without failing)."
+    required: false
+    default: ""
+  fail-on-unchecked:
+    description: "true = also fail when an address has no finished answer (still running, error, rate limit, over the cap)."
+    required: false
+    default: ""
+  fail-on-bad-checksum:
+    description: "true = also fail on a mixed-case address whose EIP-55 checksum is wrong (possible typo)."
+    required: false
+    default: ""
+  default-chain:
+    description: "Chain id (or name) for addresses with no chain hint: 1, 8453, 42161, 10, 137, 56 or 4663. Empty = such addresses are listed, not checked."
+    required: false
+    default: ""
+  chain-paths:
+    description: "Lines of 'glob = chain', e.g. 'deployments/base/** = 8453'. Checked before any name-based hint."
+    required: false
+    default: ""
+  config:
+    description: "JSON config file in the repo (default .github/safetocall.json, used when present)."
+    required: false
+    default: ""
+  include-paths:
+    description: "Globs (comma or newline separated). When set, files outside them are not read."
+    required: false
+    default: ""
+  exclude-paths:
+    description: "Globs added to the default excludes (node_modules, lock files, tests, fixtures, build output)."
+    required: false
+    default: ""
+  default-excludes:
+    description: "false = do not apply the default excludes."
+    required: false
+    default: ""
+  include-comments:
+    description: "true = also check addresses found in comments and documentation files."
+    required: false
+    default: ""
+  check-moved:
+    description: "true = also check an address that the PR removes in one place and adds in another."
+    required: false
+    default: ""
+  ignore-addresses:
+    description: "Addresses never sent (comma or newline separated)."
+    required: false
+    default: ""
+  comment:
+    description: "true (default) = create or update one PR comment. Needs permissions: pull-requests: write."
+    required: false
+    default: "true"
+  github-token:
+    description: "Token for the PR comment."
+    required: false
+    default: ${{ github.token }}
+  diff-file:
+    description: "Optional unified diff to read instead of running git."
+    required: false
+    default: ""
+  base-ref:
+    description: "Optional base commit (default: the pull request base)."
+    required: false
+    default: ""
+  head-ref:
+    description: "Optional head commit (default: the pull request head)."
+    required: false
+    default: ""
+  answers-dir:
+    description: "Folder of recorded answers for mode offline."
+    required: false
+    default: ""
+  timeout-seconds:
+    description: "Per-check timeout in seconds (default 30; a new contract can take up to about 25 s)."
+    required: false
+    default: ""
+
+outputs:
+  result:
+    description: "pass or fail"
+  checked-count:
+    description: "Addresses with an answer"
+  stop-count:
+    description: "stop verdicts"
+  caution-count:
+    description: "caution verdicts"
+  no-flags-count:
+    description: "no_flags_found verdicts"
+  not-finished-count:
+    description: "Answers still running after one retry"
+  skipped-count:
+    description: "Addresses seen and not sent (each with a reason in the report)"
+  report-json:
+    description: "Path of the JSON report (all answers, not_checked lists, skipped addresses)"
+
+runs:
+  using: node24
+  main: src/main.mjs

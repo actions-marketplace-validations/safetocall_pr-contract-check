@@ -1,0 +1,352 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "content-type": "application/json"
+      },
+      "body": {
+        "verdict": "no_flags_found",
+        "reason": "no warning signal found in the checks that ran (code age, queued changes, authority, verified source, hidden paths, token checks) - this does not rule out risk; see not_checked",
+        "checked_at_block": 70190783,
+        "evidence": [
+          {
+            "label": "address",
+            "what": "address",
+            "url": "https://basescan.org/address/0x2626664c2603336E57B271c5C0b26F421741e481"
+          }
+        ],
+        "schema": "safetocall/v0.2",
+        "method_version": "2026.12.12.2",
+        "query": {
+          "chain_id": 8453,
+          "chain": "base",
+          "address": "0x2626664c2603336E57B271c5C0b26F421741e481",
+          "window_days": 7
+        },
+        "generated_at": "2026-12-14T05:48:44Z",
+        "account": {
+          "block": 70190783,
+          "nonce": 1,
+          "balance_wei": 0,
+          "type": "contract",
+          "code_size_bytes": 24497,
+          "code_hash": "0x38bd640f47df62b2fd5a6755a63f4976ad847dc9b946ae0d145d21d16bb124e4"
+        },
+        "proxy": {
+          "is_proxy": false,
+          "pattern": null,
+          "implementation": null,
+          "admin_slot_value": null,
+          "beacon": null,
+          "raw_slots": {},
+          "note": "no known proxy pattern detected (EIP-1967/1822/zos/beacon/1167/Safe/2535/InfiniteProxy checked)"
+        },
+        "control": {
+          "owner": null,
+          "owner_reason": "owner() not implemented or returned zero",
+          "proxy_admin": null,
+          "authority_leaves": [],
+          "queue_controllers": [],
+          "queue_discovery": {
+            "coverage": [
+              "pointer getters roleRegistry(), authority(), ADDRESSES_PROVIDER(), POOL() read"
+            ],
+            "errors": [],
+            "safes": [],
+            "ms": 983,
+            "status": "ok"
+          }
+        },
+        "quantum_exposure": {
+          "version": 1,
+          "controller_type": "none_found",
+          "path_classes": [],
+          "paths": [],
+          "fastest_time_to_react_seconds": null,
+          "one_exposed_key_no_delay": false,
+          "exposed_keys_reach_quorum_no_delay": false,
+          "paths_with_unknown_signers_or_delay": 0,
+          "chains_read_for_keys": [
+            8453
+          ],
+          "notes": [
+            "no owner, admin or multisig controller was found by the authority walk",
+            "role-based powers (access-control roles, proposer roles of a timelock) are not enumerated",
+            "multisig modules and guards are not read: a module can act without owner signatures, a guard can add a delay",
+            "signer contracts nested inside a multisig are not followed"
+          ]
+        },
+        "code_history": {
+          "creation": {
+            "block": 1371947,
+            "time": "2023-07-16T18:47:21Z",
+            "timestamp": 1689533241,
+            "tx": null,
+            "source": "chain history (first block with code)",
+            "note": "creation tx not identified; earlier reason: contract creation record not available for this chain"
+          },
+          "last_code_change": {
+            "kind": "creation",
+            "block": 1371947,
+            "time": "2023-07-16T18:47:21Z",
+            "timestamp": 1689533241,
+            "tx": null
+          },
+          "code_age_days": 1246.46,
+          "code_newer_than_window": false,
+          "code_changed_last_24h": false,
+          "upgraded_last_7d": false
+        },
+        "source_verification": {
+          "address": {
+            "verified": true,
+            "name": "SwapRouter02",
+            "source": "block explorer"
+          }
+        },
+        "hidden_paths": {
+          "method": "analysis of the deployed code (no source needed); best effort, some paths can be missed",
+          "signals": [
+            {
+              "level": "info",
+              "id": "delegatecall_present",
+              "text": "code contains DELEGATECALL (target not proven to be changeable)"
+            },
+            {
+              "level": "info",
+              "id": "call_constant_target",
+              "targets": [
+                "0x03a520b32c04bf3beef7beb72e919cf822ed34f1",
+                "0x4200000000000000000000000000000000000006"
+              ],
+              "text": "address code calls hard-coded outside contract(s) 0x03a520b32c04bf3beef7beb72e919cf822ed34f1, 0x4200000000000000000000000000000000000006"
+            }
+          ],
+          "address": {
+            "code": "address",
+            "opcodes": {
+              "DELEGATECALL": 1,
+              "NUMBER": 1,
+              "TIMESTAMP": 1
+            },
+            "calls_to_storage_held_address": {},
+            "call_targets": {
+              "CALL": [
+                "0x03a520b32c04bf3beef7beb72e919cf822ed34f1",
+                "0x4200000000000000000000000000000000000006",
+                "computed-constant"
+              ],
+              "STATICCALL": [
+                "0x4200000000000000000000000000000000000006",
+                "computed-constant"
+              ]
+            },
+            "call_target_analysis_complete": true,
+            "transfer_path": {
+              "targets": {},
+              "env_reads": [],
+              "complete": true,
+              "no_transfer_functions": false
+            }
+          }
+        },
+        "token": null,
+        "chain_part_build_ms": 1735,
+        "pending_changes": {
+          "source": "SafeToCall pre-live timelock radar (local) + SafeToCall Upgrade Radar (daily, server)",
+          "radar_generated_utc": "2026-12-09 06:00",
+          "server_radar_generated_utc": "2026-12-13 06:40 UTC",
+          "radar_covers_chain": true,
+          "coverage_note": "radar scans OZ/Compound/DSPause/governor timelocks that control assets in its watch scope on chains 1,42161,8453,10,137,56 (last 30 days of queue events); an empty list means 'none seen by the radar', not 'none exist'",
+          "operations": [],
+          "other_queued_calls_to_this_address": [],
+          "other_queued_calls_note": "queued calls that only move value through this contract (e.g. a timelock calling transfer/approve on a token) - they do not change this contract and do not affect the verdict",
+          "recently_executed_matched": []
+        },
+        "monitoring": {
+          "monitored": false,
+          "source": "SafeToCall watch list (local)"
+        },
+        "sources": [
+          "SafeToCall pre-live radar",
+          "SafeToCall watch list",
+          "block explorer (verified source)",
+          "chain history (first block with code)",
+          "public chain data"
+        ],
+        "flags": {
+          "is_contract": true,
+          "unverified_source": false,
+          "upgraded_last_7d": false,
+          "admin_is_eoa": null,
+          "change_pending_48h": false,
+          "change_pending_any": false,
+          "watched_read_changed_last_7d": null
+        },
+        "verdict_signals": [],
+        "unknowns": [
+          {
+            "field": "flags.admin_is_eoa",
+            "reason": "no owner()/proxy admin/Safe found; authority may be role-based"
+          }
+        ],
+        "not_checked": [
+          "business logic / economic bugs in the code (this is not an audit)",
+          "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces",
+          "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)",
+          "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively",
+          "front-end / phishing / approval risks of the transaction you are about to send",
+          "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)",
+          "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)",
+          "token checks (not an ERC-20, or not detected as one)",
+          "hidden paths: calls routed through internal functions can be missed",
+          "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)"
+        ],
+        "disclaimer": "Automated facts from public chain data and SafeToCall's own watch data. Not an audit, not financial advice. SafeToCall never says 'safe': 'no_flags_found' means no warning signal was found in the checks that ran; see not_checked for what was not looked at.",
+        "cache": {
+          "hit": true,
+          "age_seconds": 1207.7,
+          "chain_data_as_of": "2026-12-14T05:48:44Z",
+          "freshness_guard": "code hash, implementation and admin re-checked at block 70190783: unchanged"
+        },
+        "latency_ms": 66.8,
+        "next_actions": [
+          {
+            "action": "retry_later",
+            "params": {
+              "after_seconds": 60
+            },
+            "why": "some facts could not be read in this check (see unknowns); a later check may read them"
+          }
+        ],
+        "pretx_check_v1": {
+          "profile": "pretx-check-v1",
+          "available": true,
+          "request": {
+            "schema": "pretx-check-request/v1",
+            "validator": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+            "subject": {
+              "chainId": 8453,
+              "address": "0x2626664c2603336e57b271c5c0b26f421741e481",
+              "role": "other"
+            },
+            "nonce": "0x28efa1b694361c0e442e651cdc78a87607dfe25ccd809fde21de9fc45a05af7e",
+            "requestedAt": 1797228532
+          },
+          "response": {
+            "schema": "pretx-check-response/v1",
+            "requestHash": "0xf3f508c602e0fe45288f53b3cafcb9c6d0ef1d37438c12e8a63243bb9d590c90",
+            "validator": {
+              "address": "0x78585402ad09c20c006df142ab7d7054b5b4b31f"
+            },
+            "subject": {
+              "chainId": 8453,
+              "address": "0x2626664c2603336e57b271c5c0b26f421741e481"
+            },
+            "checkedAt": {
+              "blockNumber": 70190783,
+              "blockHash": "0xe32459b9e56f7ac62829fad52633cafda3aad42525a080555ee0b36d3be10a5d",
+              "timestamp": 1797228532
+            },
+            "issuedAt": 1797228532,
+            "expiresAt": 1797229132,
+            "verdict": "no_flags_found",
+            "reasons": [],
+            "checksRun": [
+              "account_type",
+              "code_change_window",
+              "pending_admin_change",
+              "control_structure",
+              "source_verification",
+              "x-safetocall:hidden_code_paths"
+            ],
+            "notChecked": [
+              {
+                "code": "business_logic",
+                "text": "business logic / economic bugs in the code (this is not an audit)"
+              },
+              {
+                "code": "x-safetocall:roles_not_enumerated",
+                "text": "role-based permissions (AccessControl roles, custom modifiers) are not enumerated; only owner()/admin/Safe/timelock interfaces"
+              },
+              {
+                "code": "offchain_keys",
+                "text": "security of the keys behind the authority (multisig signers, deployer keys, off-chain infrastructure)"
+              },
+              {
+                "code": "x-safetocall:dependencies",
+                "text": "contracts this contract calls (dependencies, oracles, external hooks) are not checked recursively"
+              },
+              {
+                "code": "x-safetocall:transaction_context",
+                "text": "front-end / phishing / approval risks of the transaction you are about to send"
+              },
+              {
+                "code": "x-safetocall:timelock_execute_inferred",
+                "text": "timelock: that execute() really honours the reported delay is inferred from the interface, not proven (only the delay setter is simulated)"
+              },
+              {
+                "code": "x-safetocall:queued_changes_scope",
+                "text": "queued changes outside SafeToCall's watch scope (radar covers OZ/Compound/DSPause/governor timelocks of watched assets on chains 1,42161,8453,10,137,56; this contract's own queue is read on demand when its owner/admin chain, roles, pointer getters or multisig modules lead to a timelock, pause, access-manager, delay-module or governance payload queue)"
+              },
+              {
+                "code": "x-safetocall:token_checks_not_applicable",
+                "text": "token checks (not an ERC-20, or not detected as one)"
+              },
+              {
+                "code": "x-safetocall:hidden_paths_scope",
+                "text": "hidden paths: calls routed through internal functions can be missed"
+              },
+              {
+                "code": "check_incomplete",
+                "text": "flags.admin_is_eoa: could not be determined (no owner()/proxy admin/Safe found; authority may be role-based)"
+              },
+              {
+                "code": "after_expiry",
+                "text": "changes after the checked block are not covered"
+              }
+            ],
+            "methodVersion": "2026.12.12.2",
+            "nextActions": [
+              {
+                "action": "retry_later",
+                "params": {
+                  "after_seconds": 60
+                },
+                "why": "some facts could not be read in this check (see unknowns); a later check may read them"
+              }
+            ],
+            "proof": {
+              "scheme": "eip712",
+              "signer": "0x78585402ad09c20c006df142ab7d7054b5b4b31f",
+              "signature": "0xa5049c6660f28b3555d9c42133c745fcdec9fac64e43dd590a3221f1b77952c96ea7b2a75a8bfd9cd6a9147689aa26a268b648bc151c444815ba392def84764f1c"
+            }
+          },
+          "responseHash": "0x033cf2e70141b1fa7a595b3d1aa81481d56e76fe69036445c6be7c1f0cf11af5",
+          "verify": "EIP-712 PreTxCheck, domain {name: PreTransactionCheck, version: 1}; bodyHash = keccak256(JCS(response without proof)); POST the whole answer to /v1/verify or run verify_answer.py"
+        },
+        "signature": {
+          "scheme": "EIP-191 personal_sign",
+          "signer": "0x78585402AD09c20c006dF142ab7d7054B5B4B31f",
+          "message": "{\"address\":\"0x2626664c2603336E57B271c5C0b26F421741e481\",\"block\":70190783,\"block_hash\":\"0xe32459b9e56f7ac62829fad52633cafda3aad42525a080555ee0b36d3be10a5d\",\"chain_id\":8453,\"response_sha256\":\"0x0de5b15c95a6789898288ab0ee2cd45bafba04e9c31a61201005c5f41c5d3230\",\"schema\":\"safetocall/v0.2\",\"service\":\"SafeToCall\",\"signed_at\":\"2026-12-14T06:08:52Z\",\"verdict\":\"no_flags_found\"}",
+          "signature": "0x5544566ff0f5782ee101ed7107d9a40d129f5666ec2d8687f6301ff55a9aee8c7fd7de0208bb2dbe9a8376a8ac9cad7cb6014f7bd3a71809a924c7bc1808bc291c",
+          "verify": "POST https://safetocall.xyz/v1/verify with the whole answer JSON as the request body",
+          "pq": {
+            "scheme": "ML-DSA-65 (FIPS 204, pure mode)",
+            "scheme_id": "ml_dsa_65",
+            "context": "SafeToCall-answer-v1",
+            "signed": "the UTF-8 bytes of signature.message (it carries response_sha256)",
+            "public_key_sha256": "2ddb1532a14e35646bf503c42ec376342a92d68ee15aa2e06134c60e8c9acaf6",
+            "public_key_url": "/v1/signer",
+            "signature_b64": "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",
+            "signature_bytes": 3309
+          }
+        }
+      },
+      "recorded_at": "2026-12-14T06:08:52.272Z",
+      "route": "/v1/sample/8453/0x2626664c2603336E57B271c5C0b26F421741e481"
+    }
+  ]
+}

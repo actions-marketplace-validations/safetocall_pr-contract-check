@@ -1,0 +1,8 @@
+{
+  "default_chain": 8453,
+  "max_addresses": 10,
+  "fail_on": "stop",
+  "paths": [{ "glob": "deployments/base/**", "chain": 8453 }],
+  "exclude": [],
+  "ignore_addresses": []
+}
