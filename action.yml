@@ -1,8 +1,5 @@
 name: SafeToCall PR contract check
-description: >-
-  On a pull request, finds EVM contract addresses the PR adds or changes, checks each with SafeToCall
-  (from public chain data, before anyone sends a transaction to them) and posts one comment with the verdicts,
-  reasons and not_checked lists. Fails on stop by default.
+description: "Checks the EVM contract addresses a pull request adds with SafeToCall: one PR comment, fails on stop. Not an audit."
 author: Shahar Avraham
 branding:
   icon: check-circle
