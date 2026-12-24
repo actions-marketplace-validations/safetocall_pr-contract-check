@@ -1,6 +1,6 @@
 {
   "name": "safetocall-pr-contract-check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "GitHub Action: check the EVM contract addresses a pull request adds with SafeToCall, one PR comment, fail on stop.",
   "type": "module",
   "private": true,
