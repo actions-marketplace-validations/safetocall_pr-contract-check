@@ -5,6 +5,7 @@ import { parseUnifiedDiff } from "./diff.mjs";
 import { scanDiff } from "./scan.mjs";
 import { makeClient, recordedFetch } from "./client.mjs";
 import { classify, isSigned } from "./answer.mjs";
+import { answerTrust } from "./trust.mjs";
 import { isSupported, knownChainId, hintsFromName, resolveHints } from "./chains.mjs";
 
 export const DEFAULT_CAP = 10;
@@ -82,9 +83,9 @@ const MODE_TEXT = {
 };
 
 /**
- * run({ diffText, readFile, settings, fetchImpl?, sleep?, answersDir?, recordDir?, log? }) -> summary
+ * run({ diffText, readFile, settings, fetchImpl?, sleep?, answersDir?, recordDir?, log?, expectedSigner? }) -> summary
  */
-export async function run({ diffText, readFile = () => null, settings, fetchImpl, sleep, answersDir, recordDir, log = () => {} }) {
+export async function run({ diffText, readFile = () => null, settings, fetchImpl, sleep, answersDir, recordDir, log = () => {}, expectedSigner }) {
   const files = parseUnifiedDiff(diffText);
   const scan = scanDiff(files, { readFile, config: settings.scan });
   const toCheck = scan.items.filter((i) => i.status === "to_check");
@@ -111,14 +112,20 @@ export async function run({ diffText, readFile = () => null, settings, fetchImpl
     log(`checking ${item.address} on chain ${item.chain}`);
     const r = await client.check(item.chain, item.address);
     if (r.answer) {
-      const c = classify(r.answer);
+      let c = classify(r.answer);
+      // Live answers (key and free mode) must be signed for this chain and address and at most 10 minutes old; a stop
+      // counts in any case. The sample route and recorded answers are demos and keep their own dates.
+      if ((settings.mode === "key" || settings.mode === "free") && ["no_flags_found", "caution"].includes(c.status)) {
+        const t = answerTrust({ raw: r.answer, rawText: r.rawText }, { chain_id: item.chain, address: item.address }, { expectedSigner });
+        if (!t.ok) c = { status: "unusable", soFar: c.soFar, note: t.reason };
+      }
       results.push({
         ...item,
         status: c.status,
         soFar: c.soFar,
         note: c.note,
         answer: r.answer,
-        reason: typeof r.answer.reason === "string" ? r.answer.reason : c.note ?? "",
+        reason: c.status !== "unusable" && typeof r.answer.reason === "string" ? r.answer.reason : c.note ?? "",
         signed: isSigned(r.answer),
         attempts: r.attempts,
       });
@@ -136,7 +143,7 @@ export async function run({ diffText, readFile = () => null, settings, fetchImpl
   const failReasons = [];
   if (settings.failOn !== "never" && counts.stop) failReasons.push(`${counts.stop} stop verdict(s)`);
   if (settings.failOn === "caution") {
-    const cautionish = counts.caution + results.filter((r) => r.status === "not_finished" && r.soFar === "caution").length;
+    const cautionish = counts.caution + results.filter((r) => ["not_finished", "unusable"].includes(r.status) && r.soFar === "caution").length;
     if (cautionish) failReasons.push(`${cautionish} caution verdict(s) (fail-on: caution)`);
   }
   if (settings.failOnUnchecked) {

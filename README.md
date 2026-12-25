@@ -58,6 +58,10 @@ hand-written test answers):
 | no usable answer | `0x5290…9EE7` | Base (8453) (config path rule) | `deployments/base/vault.json:2` | answer without not_checked |
 | no flags found in the checks that ran | `0x2626664c2603336E57B271c5C0b26F421741e481` | Base (8453) (parent key "base") | `config/addresses.json:4` (+1 more) | no warning signal found in the checks that ran (…) see not_checked |
 
+In key and free mode the action checks the signature of every answer on the runner, with no extra request: an answer that is not
+signed by SafeToCall for this chain and address, was changed, or is older than 10 minutes shows as "no usable answer". A `stop`
+counts in any case.
+
 Below the table: the `not_checked` list, block and signature of every answer, then every address
 seen and not sent, with the reason (zero address, precompile, placeholder, in a comment, wrong
 EIP-55 checksum, moved, no chain hint, chain not supported, over the cap). Wording rules: the comment

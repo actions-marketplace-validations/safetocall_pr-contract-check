@@ -8,7 +8,7 @@ import { isPartial, retryAfterSeconds } from "./answer.mjs";
 
 export const ORIGIN = "https://safetocall.xyz";
 export const MCP_TOOL = "check_contract_before_send";
-export const USER_AGENT = "safetocall-pr-contract-check/0.1.0";
+export const USER_AGENT = "safetocall-pr-contract-check/0.2.0";
 const MAX_BODY = 2 * 1024 * 1024;
 const MAX_WAIT_S = 65;
 
@@ -38,6 +38,11 @@ export function buildRequest(mode, chain, address, apiKey) {
 
 /** The tool answer inside a JSON-RPC tools/call response (plain JSON or SSE). Throws on errors. */
 export function parseMcpBody(text) {
+  return readMcpBody(text).data;
+}
+
+/** The same with the text of the answer as received: the signature check needs it (numbers like 7.0). */
+export function readMcpBody(text) {
   const t = String(text).trim();
   const candidates = t.startsWith("{") ? [t] : t.split(/\r?\n/).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).reverse();
   let msg = null;
@@ -57,10 +62,12 @@ export function parseMcpBody(text) {
   const result = msg.result;
   if (!result || typeof result !== "object") throw new Error("the MCP answer has no result");
   let data = null;
+  let rawText;
   for (const item of Array.isArray(result.content) ? result.content : []) {
     if (item && item.type === "text") {
       try {
         data = JSON.parse(String(item.text ?? ""));
+        rawText = String(item.text ?? "");
       } catch {
         data = null;
       }
@@ -70,7 +77,7 @@ export function parseMcpBody(text) {
   if ((!data || typeof data !== "object") && result.structuredContent && typeof result.structuredContent === "object") data = result.structuredContent;
   if (result.isError) throw new Error(`the tool refused: ${String(data?.error ?? "isError").slice(0, 160)}`);
   if (!data || typeof data !== "object") throw new Error("the MCP answer had no JSON content");
-  return data;
+  return { data, rawText };
 }
 
 /**
@@ -111,7 +118,7 @@ const sleepReal = (ms) => new Promise((res) => setTimeout(res, ms));
 
 /**
  * makeClient({ mode, apiKey, fetchImpl, timeoutMs, sleep, recordDir })
- * .check(chain, address) -> { answer, error, httpStatus, attempts, fatal }
+ * .check(chain, address) -> { answer, rawText, error, httpStatus, attempts, fatal }
  * One retry at most: after complete:false (waits pending.retry_after_s), after HTTP 429 (Retry-After),
  * or after a network error / timeout / 5xx. `fatal` = later checks would fail the same way (bad key, no checks left).
  */
@@ -168,8 +175,8 @@ export function makeClient({ mode, apiKey = "", fetchImpl = globalThis.fetch, ti
       return { kind: "error", status, error: `HTTP ${status}${detail}` };
     }
     try {
-      const answer = transport === "free" ? parseMcpBody(text) : JSON.parse(text);
-      return { kind: "ok", status, answer };
+      const got = transport === "free" ? readMcpBody(text) : { data: JSON.parse(text), rawText: text };
+      return { kind: "ok", status, answer: got.data, rawText: got.rawText };
     } catch (e) {
       return { kind: "error", status, error: String(e.message).slice(0, 160) };
     }
@@ -193,7 +200,7 @@ export function makeClient({ mode, apiKey = "", fetchImpl = globalThis.fetch, ti
         r = await one(chain, address);
         attempts++;
       }
-      if (r.kind === "ok") return { answer: r.answer, error: null, httpStatus: r.status, attempts, fatal: false };
+      if (r.kind === "ok") return { answer: r.answer, rawText: r.rawText, error: null, httpStatus: r.status, attempts, fatal: false };
       return { answer: null, error: r.error, httpStatus: r.status ?? null, attempts, fatal: r.kind === "fatal" || (r.kind === "rate" && r.retryAfter > MAX_WAIT_S) };
     },
   };

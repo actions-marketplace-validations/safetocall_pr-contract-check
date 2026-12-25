@@ -135,7 +135,7 @@ export async function upsertComment({ apiUrl = "https://api.github.com", token, 
     authorization: `Bearer ${token}`,
     accept: "application/vnd.github+json",
     "x-github-api-version": "2022-11-28",
-    "user-agent": "safetocall-pr-contract-check/0.1.0",
+    "user-agent": "safetocall-pr-contract-check/0.2.0",
     "content-type": "application/json",
   };
   let existing = null;
